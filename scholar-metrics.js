@@ -1,10 +1,10 @@
 /* 数值取 Google Scholar 的 All 栏 */
 window.SCHOLAR_METRICS = {
   profileId: 'w0YDfhcAAAAJ',
-  citations: 1454,
-  hIndex: 23,
-  i10Index: 42,
-  updatedAt: '2026-10-16'
+  citations: 1640,
+  hIndex: 24,
+  i10Index: 45,
+  updatedAt: '2026-12-21'
 };
 
 (function () {
