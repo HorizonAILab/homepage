@@ -442,6 +442,7 @@ sup { font-size: .62em; }
 .news-toggle svg { width: 14px; height: 14px; }
 .news-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
 @media (prefers-reduced-motion: no-preference) {
+  .news-list.is-expanded > .news-row:nth-child(n+6) { animation: fadeUp .2s var(--ease) both; }
   .news-toggle svg { transition: transform .2s var(--ease); }
 }
 
@@ -1763,15 +1764,18 @@ if ('IntersectionObserver' in window) {
 
 var news = document.getElementById('newsWrap');
 var newsBtn = document.getElementById('newsBtn');
-var firstOlderNews = news.children[5];
-if (firstOlderNews) {
+var olderNews = Array.from(news.children).slice(5);
+if (olderNews.length) {
+  olderNews.forEach(function (row, i) {
+    row.style.animationDelay = (i * 28) + 'ms';
+  });
   newsBtn.hidden = false;
   newsBtn.addEventListener('click', function () {
     var expanded = news.classList.toggle('is-expanded');
     newsBtn.setAttribute('aria-expanded', String(expanded));
     newsBtn.querySelector('span').textContent = expanded ? 'Show less' : 'Show more';
     if (expanded) {
-      firstOlderNews.scrollIntoView({block: 'nearest', behavior: 'instant'});
+      olderNews[0].scrollIntoView({block: 'nearest', behavior: 'instant'});
     } else if (news.getBoundingClientRect().top < 0) {
       newsBtn.scrollIntoView({block: 'end', behavior: 'instant'});
     }
