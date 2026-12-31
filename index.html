@@ -370,22 +370,6 @@ sup { font-size: .62em; }
 .sec-title { font-size: 1.3rem; font-weight: 600; letter-spacing: -.02em; color: var(--ink); }
 .sec-actions { display: flex; align-items: center; gap: 8px; }
 
-.pill {
-  display: inline-flex; align-items: center; gap: 5px;
-  padding: 5px 12px; border-radius: 99px;
-  font-size: .74rem; font-weight: 500; color: var(--ink3);
-  background: var(--surface); border: 1px solid var(--border); cursor: pointer;
-  transition: color .13s, border-color .13s, background .13s;
-}
-.pill:hover { color: var(--blue2); border-color: var(--blue-bd); background: var(--blue-bg); }
-.pill .chv {
-  width: 8px; height: 8px; flex-shrink: 0;
-  border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
-  transform: rotate(45deg) translate(-1px,-1px);
-  transition: transform .15s var(--ease);
-}
-.pill.open .chv { transform: rotate(-135deg) translate(-1px,-1px); }
-
 .rcard {
   padding: 18px 16px;
   background: var(--bg); border: 1px solid var(--border); border-radius: var(--r2);
@@ -453,7 +437,6 @@ html.news-folding { overflow-anchor: none; }
 
 @keyframes fadeUp { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:none; } }
 
-.expand-wrap { margin-top: 14px; }
 
 /* ──────────────────────────────────────────────────────
    Publications
@@ -511,97 +494,115 @@ html.news-folding { overflow-anchor: none; }
 /* ──────────────────────────────────────────────────────
    Students
 ────────────────────────────────────────────────────── */
-.st-wrap { overflow-x: auto; overflow-y: hidden; border-radius: var(--r2); box-shadow: 0 0 0 1px var(--border); }
-.st-table { width: 100%; min-width: 620px; border-collapse: collapse; font-size: .8rem; }
-.st-table thead tr { background: var(--blue2); }
-.st-table th {
-  padding: 9px 12px; text-align: left;
-  font-family: var(--sans); font-size: .68rem; font-weight: 600;
-  letter-spacing: .04em; text-transform: uppercase;
-  color: #fff; white-space: nowrap;
+.members-section .sec-head { align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+.members-section .sec-title { font: 600 22px/1.4 var(--sans); letter-spacing: -.035em; }
+.member-switch:not([hidden]) {
+  display: inline-flex; align-items: stretch; gap: 2px; padding: 3px;
+  background: #f1f4f8; border-radius: 10px; box-shadow: inset 0 0 0 1px #e7ecf2;
 }
-.st-table th:first-child { border-radius: var(--r2) 0 0 0; }
-.st-table th:last-child  { border-radius: 0 var(--r2) 0 0; }
-.st-table td { padding: 7px 12px; border-bottom: 1px solid var(--border); color: var(--ink2); vertical-align: middle; white-space: nowrap; }
-.st-table td:nth-child(4) { white-space: normal; font-size: .76rem; color: var(--ink3); }
-.st-table tbody tr:last-child td { border-bottom: none; }
-.st-table tbody tr { transition: background .12s; }
-.st-table tbody tr:hover { background: var(--blue-bg); }
-.deg {
-  display: inline-flex; align-items: center;
-  padding: 2px 10px; border-radius: 4px;
-  font-family: var(--mono); font-size: .6rem; font-weight: 500;
+.member-switch button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  min-height: 30px; padding: 4px 12px; cursor: pointer; border: 0; border-radius: 7px;
+  font: 500 13px/1.4 var(--sans); color: #58697f; background: transparent;
 }
-.deg-phd    { background: var(--blue2); color: #fff; }
-.deg-master { background: #e8edf5; color: #4a5e7a; border: 1px solid #b0bece; }
-.st-table td.dest { color: var(--ink4); font-size: .82rem; }
-
-.st-alumni-divider td {
-  background: var(--blue-bg);
-  border-bottom: 1px solid var(--blue-bd) !important;
-  border-top: 2px solid var(--blue-bd);
-  padding: 6px 16px !important;
-  font-family: var(--mono); font-size: .62rem; font-weight: 600;
-  letter-spacing: .07em; text-transform: uppercase;
-  color: var(--blue2);
+.member-switch button span {
+  color: #62738a; font: 500 12px/1 ui-rounded, var(--sans); font-variant-numeric: tabular-nums;
 }
-.st-alumni-divider td .zh { text-transform: none; letter-spacing: 0; font-weight: 400; color: var(--blue3); margin-left: 6px; }
-.st-alumni-divider:hover { background: transparent !important; }
-.st-alumni-row { background: #f5f9ff; }
-.st-alumni-row:hover { background: var(--blue-bg) !important; }
-
-/* Group members show-more */
-.st-hidden { display: none; }
-.st-hidden.st-shown { display: table-row; animation: fadeUp .22s var(--ease) both; }
-.st-alumni-divider.st-hidden { display: none; }
-.st-alumni-divider.st-shown { display: table-row; animation: fadeUp .22s var(--ease) both; }
-.st-alumni-row.st-hidden { display: none; }
-.st-alumni-row.st-shown { display: table-row; animation: fadeUp .22s var(--ease) both; }
-
-/* Fade-out mask on the table when collapsed */
-.st-wrap { position: relative; }
-.st-fade {
-  position: absolute; bottom: 0; left: 0; right: 0; height: 56px;
-  background: linear-gradient(to bottom, transparent, var(--bg));
-  pointer-events: none;
-  border-radius: 0 0 var(--r2) var(--r2);
-  transition: opacity .22s var(--ease);
+.member-switch button:hover { color: var(--blue2); }
+.member-switch button[aria-pressed="true"] {
+  background: #fff; color: var(--blue2); box-shadow: 0 1px 3px #1429451a, 0 0 0 1px #14294505;
 }
-.st-fade.hidden { opacity: 0; }
-
-.icon-arrow-sm {
-  display: inline-flex; align-items: center; justify-content: center;
-  width: 18px; height: 16px; flex-shrink: 0;
-  border-radius: 4px; border: 1px solid var(--border);
-  background: var(--surface); color: var(--ink3);
-  font-size: .72rem; line-height: 1; margin-left: 5px;
-  vertical-align: middle;
-  transition: color .13s, border-color .13s, background .13s, transform .18s var(--ease-out);
+.member-switch button[aria-pressed="true"] span { color: #436a98; }
+.members-section :is(button,a):focus-visible { outline: 2px solid #4876a6; outline-offset: 2px; border-radius: 5px; }
+.member-panel > h3 { color: var(--blue2); margin: 18px 0 8px; font-size: 15px; }
+.members-section:has(.member-switch:not([hidden])) .member-panel > h3 { display: none; }
+.member-name {
+  display: flex; align-items: center; flex-wrap: wrap; column-gap: 6px; color: #1a2a3f;
+  font: 550 14.5px/1.5 var(--sans); letter-spacing: -.018em;
 }
-.icon-arrow-sm:hover { color: var(--blue2); border-color: var(--blue-bd); background: var(--blue-bg); transform: translate(1px,-1px); }
-
-.st-profile { white-space: nowrap; }
-.st-profile:is(:hover, :focus-visible) { color: var(--blue2); }
-.st-profile:focus-visible { outline: 2px solid var(--blue2); outline-offset: 3px; }
-.st-profile .icon-btn-github { display: inline-flex; }
+.member-links, .st-profile { display: inline-flex; align-items: center; }
+.st-profile { gap: 4px; }
+.st-profile:is(:hover,:focus-visible) { color: var(--blue2); }
 .icon-btn-svg {
   display: inline-flex; align-items: center; justify-content: center;
-  width: 20px; height: 18px; flex-shrink: 0;
-  border-radius: 6px; border: 1px solid var(--border);
-  background: var(--surface); color: var(--ink3);
-  margin-left: 4px; vertical-align: middle;
-  transition: color .15s var(--ease), border-color .15s var(--ease),
-              background .15s var(--ease), transform .2s var(--ease-out),
-              box-shadow .2s var(--ease);
-  text-decoration: none;
+  width: 25px; height: 25px; border-radius: 6px; color: #63768b;
 }
-.icon-btn-svg svg { width: 11px; height: 11px; display: block; fill: currentColor; }
-.icon-btn-svg:hover {
-  color: var(--blue2); border-color: var(--blue-bd);
-  background: var(--blue-bg); transform: translateY(-2px);
-  box-shadow: 0 3px 8px rgba(30,58,95,.13);
+.icon-btn-svg svg { width: 14px; height: 14px; fill: currentColor; }
+.member-links a:is(:hover,:focus-visible), .st-profile:is(:hover,:focus-visible) .icon-btn-svg {
+  color: var(--blue2); background: var(--blue-bg);
 }
-.icon-btn-github:hover { color: var(--ink); border-color: var(--border2); background: var(--surface2); }
+.member .icon-btn-github:is(:hover,:focus-visible), .st-profile:is(:hover,:focus-visible) .icon-btn-github { color: #182331; }
+.deg {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 41px; padding: 1px 6px; border-radius: 6px;
+  font: 550 11.5px/1.65 var(--sans); color: #2a5485; background: #eaf2fc;
+}
+.deg-master { color: #2d6764; background: #eaf6f3; }
+.member-period {
+  font: 450 12.8px/1.55 ui-rounded, var(--sans); color: #596c83;
+  font-variant-numeric: lining-nums tabular-nums; white-space: nowrap;
+}
+.member-pubs {
+  display: flex; flex-wrap: wrap; gap: 1px 16px; overflow: hidden;
+  font: 450 13.2px/1.63 var(--sans); color: #40536a; list-style: none;
+}
+.member-pubs li { position: relative; }
+.member-pubs li::before {
+  content: ""; position: absolute; left: -9px; top: 50%;
+  width: 3px; height: 3px; margin-top: -1px; border-radius: 50%; background: #afbdce;
+}
+.member-pubs time { color: #63758a; font: 400 .96em/1.5 ui-rounded, var(--sans); }
+.member-note { font-size: 12.3px; line-height: 1.6; color: #5c6e83; text-wrap: pretty; }
+@media (max-width: 760px) {
+  .members-section .sec-title { font-size: 20px; letter-spacing: -.025em; }
+  .member-switch button { min-height: 36px; }
+  .icon-btn-svg { width: 31px; height: 31px; }
+  .icon-btn-svg svg { width: 15px; height: 15px; }
+}
+@media (max-width: 460px) {
+  .members-section .sec-head { gap: 12px; margin-bottom: 12px; }
+  .member-switch { width: 100%; }
+  .member-switch button { flex: 1; }
+}
+@media print {
+  .member-switch:not([hidden]) { display: none; }
+  .members-section .member-panel[hidden], .members-section .member-panel > h3 { display: block !important; }
+  .member { break-inside: avoid; }
+}
+.members { list-style: none; }
+.member-columns, .member {
+  display: grid; grid-template-columns: 25% 10% 15% 1fr; align-items: center;
+  padding: 9px 14px; border-bottom: 1px solid #e7ebf0;
+}
+.member-columns {
+  padding-block: 9px; font-size: 12.5px; color: #4e637d; font-weight: 550;
+  border-radius: 8px 8px 0 0; background: #f4f7fb; border-color: #dfe6ef;
+}
+.member > div:first-child { padding-right: 10px; }
+.member-note { margin-top: 2px; }
+.member-note span { display: inline-block; }
+.member-pubs:empty::after { content: "—"; color: #a5b4c6; }
+@media (hover: hover) { .member:hover { background: #f8fafd; } }
+@media (max-width: 950px) {
+  .member-columns, .member { grid-template-columns: 27% 10% 16% 1fr; padding-inline: 8px; }
+  .member-note { font-size: 12px; }
+}
+@media (max-width: 760px) {
+  .member-columns { display: none; }
+  .member { grid-template-columns: minmax(0,1fr) auto auto; gap: 5px 10px; padding: 11px 0; }
+  .member > div:first-child { display: contents; }
+  .member-name { grid-column: 1; grid-row: 1; }
+  .member-degree { grid-column: 2; grid-row: 1; }
+  .member-period { grid-column: 3; grid-row: 1; font-size: 12px; }
+  .member-note { grid-column: 1/-1; order: 2; margin: 0; }
+  .member-pubs { grid-column: 1/-1; font-size: 13px; }
+  .member-pubs:empty { display: none; }
+  .member-name { font-weight: 600; }
+}
+@media (max-width: 350px) {
+  .member { grid-template-columns: 1fr auto; }
+  .member-period { grid-column: 1/-1; grid-row: 2; }
+}
 
 /* ──────────────────────────────────────────────────────
    Education
@@ -716,10 +717,6 @@ html.news-folding { overflow-anchor: none; }
 }
 .j-topic h3 { display: flex; gap: 9px; align-items: center; font: 610 15px/1.45 var(--sans); color: #172538; letter-spacing: -.02em; margin-bottom: 9px; }
 .j-mark { flex: none; width: 20px; height: 20px; color: #2c5f98; }
-.j-mark, .j-envelope { overflow: visible; }
-.j-orbits, .j-core, .j-rings, .j-flap { transform-box: view-box; transform-origin: center; }
-.j-flap { transform-origin: 12px 6px; }
-.j-check { transform-box: fill-box; transform-origin: center; }
 .j-topic p { font-size: 13.5px; color: #435166; text-align: left; line-height: 1.66; overflow-wrap: anywhere; text-wrap: pretty; }
 .join-card a { color: var(--j-link); font-weight: 500; text-decoration: underline; text-decoration-color: #c0d0e3; text-underline-offset: 3px; }
 .join-card a:hover { color: #0d4588; text-decoration-color: currentColor; }
@@ -883,8 +880,6 @@ html.news-folding { overflow-anchor: none; }
   .rcard { padding: 14px 12px; }
   .rcard h3 { font-size: .82rem; }
   .rcard p  { font-size: .72rem; }
-  .st-table { font-size: .8rem; }
-  .st-table th, .st-table td { padding: 8px 10px; }
   .pub-abstract { display: none; }
   .pub-foot { margin-top: 6px; }
   .edu-row { grid-template-columns: 8px 82px 1fr; gap: 0 8px; }
@@ -1065,38 +1060,13 @@ html.news-folding { overflow-anchor: none; }
   .sec-head, .publications-section .sec-head { flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
   .sec-title, .publications-section .sec-title { font-family: var(--sans); font-size: 20px; line-height: 1.3; font-weight: 600; letter-spacing: -.025em; }
   .sec-actions[hidden], .papers[hidden] { display: none; }
-  .pill { min-height: 44px; padding: 9px 0; border: 0; background: none; border-radius: 0; font-family: var(--sans); font-size: 13px; }
-  .pill:hover { background: none; }
   .news-section .sec-head { margin-bottom: 10px; }
   .news-row { grid-template-columns: max-content 1fr; gap: 4px 12px; padding: 9px 0; }
   .news-dt { font-size: .8rem; }
   .news-body { grid-column: 1 / -1; font-size: 14px; line-height: 1.6; letter-spacing: normal; }
   .nbadge { justify-self: start; font-size: .67rem; }
   .news-toggle { min-height: 40px; margin-top: 7px; padding-inline: 15px; font-size: 13px; }
-  .expand-wrap { margin-top: 4px; }
 
-  .st-wrap { overflow: visible; border-radius: 0; box-shadow: none; }
-  .st-table { display: block; min-width: 0; width: 100%; }
-  .st-table thead { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .st-table tbody { display: block; }
-  .st-table tbody tr:not(.st-hidden), .st-table tbody tr.st-shown {
-    display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3px 8px;
-    padding: 10px 0; border-bottom: 1px solid var(--border); background: transparent;
-  }
-  .st-table td { display: block; min-width: 0; padding: 0; border: 0; white-space: normal; overflow-wrap: break-word; }
-  .st-table td:nth-child(1) { grid-column: 1; grid-row: 1; align-self: center; font-size: 14px; font-weight: 600; }
-  .st-table td:nth-child(2) { grid-column: 2; grid-row: 1; justify-self: end; align-self: center; }
-  .st-table td:nth-child(3) { grid-column: 1 / -1; grid-row: 2; font-family: var(--sans); font-size: 11.5px; color: var(--ink3); }
-  .st-table td:nth-child(4) { grid-column: 1 / -1; margin-top: 2px; font-size: 13px; line-height: 1.6; }
-  .st-table td.dest { grid-column: 1 / -1; font-size: 12px; line-height: 1.6; color: var(--ink3); }
-  .st-table td:empty, .st-table td[data-mobile-empty] { display: none; }
-  .st-table tbody tr:hover, .st-table .st-alumni-row:hover { background: transparent !important; }
-  .st-table .st-alumni-divider.st-shown { padding: 12px 0 6px; }
-  .st-table .st-alumni-divider td { grid-column: 1 / -1; padding: 0 !important; border: 0 !important; background: transparent; color: #62758f; font-size: 12px; }
-  .deg { padding: 2px 7px; font-family: var(--sans); font-size: 11.5px; }
-  .deg-phd { background: #e9eff7; color: var(--blue2); }
-  .deg-master { background: #f2f4f7; color: #64748b; border-color: transparent; }
-  .st-fade, .icon-btn-svg { display: none; }
   .tch-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3px; padding: 8px 0; border-bottom: 1px solid var(--border); }
   .tch-row::before { display: none; }
   .tch-name-link { font-size: 14px; line-height: 1.5; }
@@ -1123,7 +1093,7 @@ html.news-folding { overflow-anchor: none; }
   .mobile-motion [data-v] { opacity: 0; transform: translateY(6px); transition: opacity .4s var(--ease-out), transform .4s var(--ease-out); }
   .mobile-motion [data-v].vis { opacity: 1; transform: none; }
   :is(button, a):focus-visible { outline: 2px solid #6483aa; outline-offset: 3px; }
-  :is(.email-chip, .pill, .hamburger):active { transform: scale(.98); }
+  :is(.email-chip, .hamburger):active { transform: scale(.98); }
 }
 
 @media (min-width: 520px) and (max-width: 760px) {
@@ -1421,23 +1391,23 @@ html:has(.sp-view[open]) { overflow: hidden; scrollbar-gutter: stable; }
     <button type="button" class="j-more" aria-controls="joinTopics" aria-expanded="false" hidden><span class="j-en">Research and training</span><span class="j-cn" lang="zh-CN">研究与招生详情</span><svg class="" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
     <div class="j-points" id="joinTopics">
       <div class="j-topic">
-        <h3><svg class="j-mark j-atom" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="j-orbits"><ellipse cx="12" cy="12" rx="10.6" ry="4.2" transform="rotate(-39 12 12)"/><ellipse cx="12" cy="12" rx="10.6" ry="4.2" transform="rotate(39 12 12)"/></g><circle class="j-core" cx="12" cy="12" r="1.55" fill="currentColor" stroke="none"/></svg><span class="j-en">Research Interests</span><span class="j-cn" lang="zh-CN">研究兴趣</span></h3>
+        <h3><svg class="j-mark" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="12" rx="10.6" ry="4.2" transform="rotate(-39 12 12)"/><ellipse cx="12" cy="12" rx="10.6" ry="4.2" transform="rotate(39 12 12)"/><circle cx="12" cy="12" r="1.55" fill="currentColor" stroke="none"/></svg><span class="j-en">Research Interests</span><span class="j-cn" lang="zh-CN">研究兴趣</span></h3>
         <p class="j-en" lang="en">Our group develops machine learning algorithms for computer vision and data mining. We use mathematical tools to study how models learn from limited, noisy, or ambiguous labels and adapt to new classes. We also explore curriculum learning, reinforcement learning, and the safety and robustness of large multimodal models.</p>
         <p class="j-cn" lang="zh-CN">主要研究如何使用数学工具设计先进机器学习算法，并广泛应用于计算机视觉、数据挖掘等领域。近期研究兴趣包括弱监督学习（如半监督学习、标签噪声鲁棒学习、偏标记学习、多标签学习等）、长尾数据计算、大模型安全可信等。</p>
       </div>
       <div class="j-topic">
-        <h3><svg class="j-mark j-person" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7.3" r="3.8"/><path d="M2 20v-1a7 7 0 0 1 11.4-5.5"/><path class="j-check" pathLength="1" stroke-dasharray="1.1 2" d="M14.6 16.9l2.3 2.3 5.3-5.8"/></svg><span class="j-en">What We Look For</span><span class="j-cn" lang="zh-CN">招生期望</span></h3>
+        <h3><svg class="j-mark" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7.3" r="3.8"/><path d="M2 20v-1a7 7 0 0 1 11.4-5.5m1.2 3.4 2.3 2.3 5.3-5.8"/></svg><span class="j-en">What We Look For</span><span class="j-cn" lang="zh-CN">招生期望</span></h3>
         <p class="j-en" lang="en">We welcome applicants with strong skills in mathematics and programming who can communicate clearly in English. Research projects, publications, competitions, and internships are a plus. We recommend <a href="http://speech.ee.ntu.edu.tw/~tlkagk/courses_ML20.html" target="_blank" rel="noopener"><span class="j-lecturer">Hung-yi Lee’s</span> Machine Learning course</a> or a similar course in machine learning, pattern recognition, or computer vision.</p>
         <p class="j-cn" lang="zh-CN">希望招收数学基础好、编程能力强、英语功底扎实、擅于沟通表达的理工科类学生。有前期科研经历者加分（学术竞赛、论文发表、课外学术活动、企业工作实习经历等）。</p>
       </div>
       <div class="j-topic">
-        <h3><svg class="j-mark j-target" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="j-rings" d="M20.8 10.1A9.2 9.2 0 1 1 14 3M16.9 11.2A5.1 5.1 0 1 1 13 7.4"/><path class="j-arrow" d="M12 12l6.2-6.2m-.2.2V3.8L21 .9v2.4h2.2L20.4 6Z"/></svg><span class="j-en">Training Goals</span><span class="j-cn" lang="zh-CN">培养目标</span></h3>
+        <h3><svg class="j-mark" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 10.1A9.2 9.2 0 1 1 14 3M16.9 11.2A5.1 5.1 0 1 1 13 7.4M12 12l6.2-6.2m-.2.2V3.8L21 .9v2.4h2.2L20.4 6Z"/></svg><span class="j-en">Training Goals</span><span class="j-cn" lang="zh-CN">培养目标</span></h3>
         <p class="j-en" lang="en">Students learn to identify open problems, design rigorous experiments, and interpret results critically. As they gain experience, they take the lead on research projects and aim to publish original work in leading journals and at major conferences. This training prepares them for independent academic research after graduation.</p>
         <p class="j-cn" lang="zh-CN">经过精心组织的科研训练，使学生具备扎实的专业知识、缜密的科研思维、较强的动手能力、广阔的学术视野，及独立发现问题、思考问题、解决问题的重要科学素养；在校期间在世界顶级期刊或会议上发表高水平、有影响力的论文，并有志于毕业后继续从事学术研究工作。</p>
       </div>
     </div>
     <div class="j-apply">
-      <h3><svg class="j-envelope" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path class="j-flap" d="m3 6 7.7 6.1c.74.59 1.86.59 2.6 0L21 6"/><g class="j-note" opacity="0" stroke-width="1.35"><rect x="5.5" y="1" width="13" height="10" rx="1.45" fill="#f5f8fd"/><path d="M8.5 4.5h7m-7 3h4.5"/></g></svg><span class="j-en">How to Apply</span><span class="j-cn" lang="zh-CN">申请方式</span></h3>
+      <h3><svg class="" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 7.7 6.1c.74.59 1.86.59 2.6 0L21 6"/></svg><span class="j-en">How to Apply</span><span class="j-cn" lang="zh-CN">申请方式</span></h3>
       <div>
         <p lang="en">Please review the guidelines above, then <a class="js-email-link" href="#" data-user="tingjinluo" data-domain="hotmail.com">email Prof. Luo</a> your CV, transcript, certificates, and representative publications.</p>
         <p class="j-cn" lang="zh-CN">请先阅读以上说明，再将个人简历、成绩单、相关证书及代表性论文<a class="js-email-link" href="#" data-user="tingjinluo" data-domain="hotmail.com">发送至罗老师邮箱</a>。</p>
@@ -1580,47 +1550,182 @@ html:has(.sp-view[open]) { overflow: hidden; scrollbar-gutter: stable; }
 
 <!-- STUDENTS -->
 <a id="students" class="anchor"></a>
-<div class="sec">
-  <div class="sec-head"><h2 class="sec-title">Group Members</h2></div>
-  <div class="st-wrap" data-v>
-    <table class="st-table">
-      <thead>
-        <tr>
-          <th>Name</th>
-          <th>Degree</th>
-          <th>Period</th>
-          <th>Representative Publications</th>
-          <th>Destination</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr><td>Yueying Liu</td><td><span class="deg deg-phd">PhD</span></td><td>2021–</td><td>IEEE TIP 2026, FCS 2026, FCS 2025</td><td class="dest">-</td></tr>
-        <tr><td><a class="st-profile" href="https://github.com/Yuchen-zh" target="_blank" rel="noopener" title="Yuchen Zhang on GitHub" aria-label="Yuchen Zhang on GitHub">Yuchen Zhang<span class="icon-btn-svg icon-btn-github" aria-hidden="true"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.84 1.236 1.84 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.418-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23A11.51 11.51 0 0 1 12 6.803c1.02.005 2.047.138 3.006.404 2.29-1.552 3.295-1.23 3.295-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22v3.293c0 .319.21.694.825.576C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></span></a></td><td><span class="deg deg-phd">PhD</span></td><td>2024–</td><td>ACM TOIS 2026</td><td class="dest">-</td></tr>
-        <tr class="st-hidden"><td>Xiangyao Li</td><td><span class="deg deg-master">MSc</span></td><td>2025–</td><td>ACM KDD 2026，计算机学报</td><td class="dest">—</td></tr>
-        <tr class="st-hidden"><td>Yang Li<a href="https://yangli.netlify.app/" target="_blank" rel="noopener" class="icon-btn-svg icon-btn-bio" title="Bio" aria-label="Bio"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg></a><a href="https://albertlee.netlify.app/" target="_blank" rel="noopener" class="icon-btn-svg icon-btn-home" title="Homepage" aria-label="Homepage"><svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M10 2.5L2 9h2v8.5h5v-5h2v5h5V9h2L10 2.5z"/></svg></a><a href="https://github.com/RowanLi" target="_blank" rel="noopener" class="icon-btn-svg icon-btn-github" title="GitHub" aria-label="GitHub"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.84 1.236 1.84 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.418-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23A11.51 11.51 0 0 1 12 6.803c1.02.005 2.047.138 3.006.404 2.29-1.552 3.295-1.23 3.295-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22v3.293c0 .319.21.694.825.576C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a></td><td><span class="deg deg-master">MSc</span></td><td>2025–</td><td>ICML 2026, IEEE TPAMI 2026</td><td class="dest">—</td></tr>
-        <tr class="st-hidden"><td>Mengyuan Tong</td><td><span class="deg deg-master">MSc</span></td><td>2025–</td><td>ACM KDD 2026</td><td class="dest">—</td></tr>
-        <tr class="st-hidden"><td>Ruohan Zhao</td><td><span class="deg deg-master">MSc</span></td><td>2026–</td><td></td><td class="dest">—</td></tr>
-        <tr class="st-hidden"><td>Ziao Huang</td><td><span class="deg deg-master">MSc</span></td><td>2026–</td><td></td><td class="dest">—</td></tr>
-        <tr class="st-hidden"><td>Kai Ying</td><td><span class="deg deg-master">MSc</span></td><td>2026–</td><td></td><td class="dest">—</td></tr>
-        <tr class="st-hidden"><td>Kongyi Hu</td><td><span class="deg deg-master">MSc</span></td><td>2026–</td><td></td><td class="dest">—</td></tr>
-        <tr class="st-hidden"><td>Zelun Yan</td><td><span class="deg deg-master">MSc</span></td><td>2026–</td><td></td><td class="dest">—</td></tr>
-        <tr><td>Quanjiang Li</td><td><span class="deg deg-phd">PhD</span></td><td>2023–</td><td>IEEE TPAMI 2026, ICML 2026, AAAI 2026, NeurIPS2025, CVPR 2025, AAAI 2025, ACM MM 2024</td><td class="dest">Co-supervised with Prof. Chenping Hou</td></tr>
-        <tr class="st-alumni-divider st-hidden"><td colspan="5">Alumni <span class="zh">· 已毕业</span></td></tr>
-        <tr class="st-alumni-row st-hidden"><td>Wenzhang Zhuge</td><td><span class="deg deg-phd">PhD</span></td><td>2018-2020</td><td>TCYB 2023, TKDE 2020, ML 2020, 中国科学：信息科学</td><td class="dest">Co-supervised with Prof. Dongyun Yi</td></tr>
-        <tr class="st-alumni-row st-hidden"><td>Hao Zhou</td><td><span class="deg deg-phd">PhD</span></td><td>2019–2021</td><td>TPAMI 2023, TPAMI 2025, AAAI 2025, CVPR 2026, TGRS 2026</td><td class="dest">Co-supervised with Prof. Jun Zhang</td></tr>
-        <tr class="st-alumni-row st-hidden"><td>Xinyue Zhang</td><td><span class="deg deg-master">MSc</span></td><td>2022–2024</td><td>IEEE TKDE 2026, FCS 2025, ACM MM 2024</td><td class="dest">PhD</td></tr>
-        <tr class="st-alumni-row st-hidden"><td>Zhangqi Jiang</td><td><span class="deg deg-master">MSc</span></td><td>2023-2025</td><td>NeurIPS2025, CVPR 2025, AAAI 2024</td><td class="dest">—</td></tr>
-        <tr class="st-alumni-row st-hidden"><td>Huiting Yuan</td><td><span class="deg deg-master">MSc</span></td><td>2023-2026</td><td>KBS 2025</td><td class="dest">Honor</td></tr>
-        <tr><td>Mingdie Jiang</td><td><span class="deg deg-master">MSc</span></td><td>2024–2026</td><td>AAAI 2026</td><td class="dest">—</td></tr>
-        <tr class="st-hidden"><td>Mengtao Yang</td><td><span class="deg deg-master">MSc</span></td><td>2024–2026</td><td>FCS 2026</td><td class="dest">—</td></tr>
-      </tbody>
-    </table>
-    <div class="st-fade" id="stFade"></div>
+<section class="sec members-section" aria-labelledby="membersTitle">
+  <div class="sec-head">
+    <h2 class="sec-title" id="membersTitle">Group Members</h2>
+    <div class="member-switch" role="group" aria-label="Group members" hidden>
+      <button type="button" title="在读成员" aria-controls="members-current">Current <span></span></button>
+      <button type="button" title="已毕业" aria-controls="members-alumni">Alumni <span></span></button>
+    </div>
   </div>
-  <div class="expand-wrap">
-    <button class="pill" id="stBtn">Show all members <span class="chv"></span></button>
+  <div data-v>
+    <div class="member-panel" id="members-current">
+      <h3>Current members</h3>
+      <div class="member-columns" aria-hidden="true">
+        <span>Name</span><span>Degree</span><span>Period</span><span>Representative publications</span>
+      </div>
+      <ul class="members" aria-label="Current members">
+        <li class="member">
+          <div>
+            <div class="member-name">Yueying Liu</div>
+          </div>
+          <div class="member-degree"><span class="deg deg-phd">PhD</span></div>
+          <span class="member-period">2021–present</span>
+          <ul class="member-pubs" aria-label="Representative publications"><li>IEEE TIP <time>2026</time></li><li>FCS <time>2026</time></li><li>FCS <time>2025</time></li></ul>
+        </li>
+        <li class="member">
+          <div>
+            <div class="member-name"><a class="st-profile" href="https://github.com/Yuchen-zh" target="_blank" rel="noopener" title="Yuchen Zhang on GitHub" aria-label="Yuchen Zhang on GitHub">Yuchen Zhang<span class="icon-btn-svg icon-btn-github" aria-hidden="true"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.84 1.236 1.84 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.418-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23A11.51 11.51 0 0 1 12 6.803c1.02.005 2.047.138 3.006.404 2.29-1.552 3.295-1.23 3.295-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22v3.293c0 .319.21.694.825.576C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></span></a></div>
+          </div>
+          <div class="member-degree"><span class="deg deg-phd">PhD</span></div>
+          <span class="member-period">2024–present</span>
+          <ul class="member-pubs" aria-label="Representative publications"><li>ACM TOIS <time>2026</time></li></ul>
+        </li>
+        <li class="member">
+          <div>
+            <div class="member-name">Quanjiang Li</div>
+            <p class="member-note">Co-supervised with <span>Prof. Chenping Hou</span></p>
+          </div>
+          <div class="member-degree"><span class="deg deg-phd">PhD</span></div>
+          <span class="member-period">2023–present</span>
+          <ul class="member-pubs" aria-label="Representative publications"><li>IEEE TPAMI <time>2026</time></li><li>ICML <time>2026</time></li><li>AAAI <time>2026</time></li><li>NeurIPS <time>2025</time></li><li>CVPR <time>2025</time></li><li>AAAI <time>2025</time></li><li>ACM MM <time>2024</time></li></ul>
+        </li>
+        <li class="member">
+          <div>
+            <div class="member-name">Xiangyao Li</div>
+          </div>
+          <div class="member-degree"><span class="deg deg-master">MSc</span></div>
+          <span class="member-period">2025–present</span>
+          <ul class="member-pubs" aria-label="Representative publications"><li>ACM KDD <time>2026</time></li><li>计算机学报</li></ul>
+        </li>
+        <li class="member">
+          <div>
+            <div class="member-name">Yang Li<span class="member-links"><a href="https://yangli.netlify.app/" target="_blank" rel="noopener" class="icon-btn-svg icon-btn-bio" title="Bio" aria-label="Yang Li · Bio"><svg aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg></a><a href="https://albertlee.netlify.app/" target="_blank" rel="noopener" class="icon-btn-svg icon-btn-home" title="Homepage" aria-label="Yang Li · Homepage"><svg aria-hidden="true" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M10 2.5L2 9h2v8.5h5v-5h2v5h5V9h2L10 2.5z"/></svg></a><a href="https://github.com/RowanLi" target="_blank" rel="noopener" class="icon-btn-svg icon-btn-github" title="GitHub" aria-label="Yang Li · GitHub"><svg aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.84 1.236 1.84 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.418-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23A11.51 11.51 0 0 1 12 6.803c1.02.005 2.047.138 3.006.404 2.29-1.552 3.295-1.23 3.295-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22v3.293c0 .319.21.694.825.576C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a></span></div>
+          </div>
+          <div class="member-degree"><span class="deg deg-master">MSc</span></div>
+          <span class="member-period">2025–present</span>
+          <ul class="member-pubs" aria-label="Representative publications"><li>ICML <time>2026</time></li><li>IEEE TPAMI <time>2026</time></li></ul>
+        </li>
+        <li class="member">
+          <div>
+            <div class="member-name">Mengyuan Tong</div>
+          </div>
+          <div class="member-degree"><span class="deg deg-master">MSc</span></div>
+          <span class="member-period">2025–present</span>
+          <ul class="member-pubs" aria-label="Representative publications"><li>ACM KDD <time>2026</time></li></ul>
+        </li>
+        <li class="member">
+          <div>
+            <div class="member-name">Ruohan Zhao</div>
+          </div>
+          <div class="member-degree"><span class="deg deg-master">MSc</span></div>
+          <span class="member-period">2026–present</span>
+          <span class="member-pubs" aria-hidden="true"></span>
+        </li>
+        <li class="member">
+          <div>
+            <div class="member-name">Ziao Huang</div>
+          </div>
+          <div class="member-degree"><span class="deg deg-master">MSc</span></div>
+          <span class="member-period">2026–present</span>
+          <span class="member-pubs" aria-hidden="true"></span>
+        </li>
+        <li class="member">
+          <div>
+            <div class="member-name">Kai Ying</div>
+          </div>
+          <div class="member-degree"><span class="deg deg-master">MSc</span></div>
+          <span class="member-period">2026–present</span>
+          <span class="member-pubs" aria-hidden="true"></span>
+        </li>
+        <li class="member">
+          <div>
+            <div class="member-name">Kongyi Hu</div>
+          </div>
+          <div class="member-degree"><span class="deg deg-master">MSc</span></div>
+          <span class="member-period">2026–present</span>
+          <span class="member-pubs" aria-hidden="true"></span>
+        </li>
+        <li class="member">
+          <div>
+            <div class="member-name">Zelun Yan</div>
+          </div>
+          <div class="member-degree"><span class="deg deg-master">MSc</span></div>
+          <span class="member-period">2026–present</span>
+          <span class="member-pubs" aria-hidden="true"></span>
+        </li>
+      </ul>
+    </div>
+    <div class="member-panel" id="members-alumni">
+      <h3>Alumni · 已毕业</h3>
+      <div class="member-columns" aria-hidden="true">
+        <span>Name</span><span>Degree</span><span>Period</span><span>Representative publications</span>
+      </div>
+      <ul class="members" aria-label="Alumni · 已毕业">
+        <li class="member">
+          <div>
+            <div class="member-name">Wenzhang Zhuge</div>
+            <p class="member-note">Co-supervised with <span>Prof. Dongyun Yi</span></p>
+          </div>
+          <div class="member-degree"><span class="deg deg-phd">PhD</span></div>
+          <span class="member-period">2018–2020</span>
+          <ul class="member-pubs" aria-label="Representative publications"><li>TCYB <time>2023</time></li><li>TKDE <time>2020</time></li><li>ML <time>2020</time></li><li>中国科学：信息科学</li></ul>
+        </li>
+        <li class="member">
+          <div>
+            <div class="member-name">Hao Zhou</div>
+            <p class="member-note">Co-supervised with <span>Prof. Jun Zhang</span></p>
+          </div>
+          <div class="member-degree"><span class="deg deg-phd">PhD</span></div>
+          <span class="member-period">2019–2021</span>
+          <ul class="member-pubs" aria-label="Representative publications"><li>TPAMI <time>2023</time></li><li>TPAMI <time>2025</time></li><li>AAAI <time>2025</time></li><li>CVPR <time>2026</time></li><li>TGRS <time>2026</time></li></ul>
+        </li>
+        <li class="member">
+          <div>
+            <div class="member-name">Xinyue Zhang</div>
+            <p class="member-note">Destination · PhD</p>
+          </div>
+          <div class="member-degree"><span class="deg deg-master">MSc</span></div>
+          <span class="member-period">2022–2024</span>
+          <ul class="member-pubs" aria-label="Representative publications"><li>IEEE TKDE <time>2026</time></li><li>FCS <time>2025</time></li><li>ACM MM <time>2024</time></li></ul>
+        </li>
+        <li class="member">
+          <div>
+            <div class="member-name">Zhangqi Jiang</div>
+          </div>
+          <div class="member-degree"><span class="deg deg-master">MSc</span></div>
+          <span class="member-period">2023–2025</span>
+          <ul class="member-pubs" aria-label="Representative publications"><li>NeurIPS <time>2025</time></li><li>CVPR <time>2025</time></li><li>AAAI <time>2024</time></li></ul>
+        </li>
+        <li class="member">
+          <div>
+            <div class="member-name">Huiting Yuan</div>
+            <p class="member-note">Destination · Honor</p>
+          </div>
+          <div class="member-degree"><span class="deg deg-master">MSc</span></div>
+          <span class="member-period">2023–2026</span>
+          <ul class="member-pubs" aria-label="Representative publications"><li>KBS <time>2025</time></li></ul>
+        </li>
+        <li class="member">
+          <div>
+            <div class="member-name">Mingdie Jiang</div>
+          </div>
+          <div class="member-degree"><span class="deg deg-master">MSc</span></div>
+          <span class="member-period">2024–2026</span>
+          <ul class="member-pubs" aria-label="Representative publications"><li>AAAI <time>2026</time></li></ul>
+        </li>
+        <li class="member">
+          <div>
+            <div class="member-name">Mengtao Yang</div>
+          </div>
+          <div class="member-degree"><span class="deg deg-master">MSc</span></div>
+          <span class="member-period">2024–2026</span>
+          <ul class="member-pubs" aria-label="Representative publications"><li>FCS <time>2026</time></li></ul>
+        </li>
+      </ul>
+    </div>
   </div>
-</div>
+</section>
 
 <!-- TEACHING -->
 <a id="teaching" class="anchor"></a>
@@ -1853,22 +1958,25 @@ if (olderNews.length) {
   });
 }
 
-var stBtn  = document.getElementById('stBtn');
-var stFade = document.getElementById('stFade');
-var stRows = document.querySelectorAll('.st-hidden');
-var stOpen = false;
-stBtn.addEventListener('click', function(){
-  stOpen = !stOpen;
-  stBtn.classList.toggle('open', stOpen);
-  stBtn.childNodes.forEach(function(n){
-    if (n.nodeType === 3) n.textContent = stOpen ? 'Show less ' : 'Show all members ';
+// Keep both rosters available when scripting is disabled.
+const roster = document.querySelector('.members-section');
+if (roster) {
+  const switcher = roster.querySelector('.member-switch');
+  const buttons = Array.from(switcher.querySelectorAll('button'));
+  const panels = buttons.map(button => document.getElementById(button.getAttribute('aria-controls')));
+  function selectGroup(index) {
+    buttons.forEach((button, i) => {
+      button.setAttribute('aria-pressed', String(i === index));
+      panels[i].hidden = i !== index;
+    });
+  }
+  buttons.forEach((button, i) => {
+    button.querySelector('span').textContent = panels[i].querySelectorAll('.member').length;
+    button.addEventListener('click', () => selectGroup(i));
   });
-  stRows.forEach(function(el, i){
-    if (stOpen){ el.classList.add('st-shown'); el.style.animationDelay = (i * 24) + 'ms'; }
-    else { el.classList.remove('st-shown'); el.style.animationDelay = '0ms'; }
-  });
-  if (stFade) stFade.classList.toggle('hidden', stOpen);
-});
+  selectGroup(0);
+  switcher.hidden = false;
+}
 })();
 
 function getEmailAddress(el){
@@ -2524,66 +2632,6 @@ document.addEventListener('keydown', function(e){
     more.setAttribute('aria-expanded', String(more.getAttribute('aria-expanded') !== 'true'));
   });
 })();
-
-// Let each icon finish a single gesture, even if the pointer leaves early.
-(() => {
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  function bind(selector, animate) {
-    const icon = document.querySelector('.join-card ' + selector);
-    if (!icon || !icon.animate) return;
-    const section = icon.closest('.j-topic, .j-apply');
-    let active;
-    function play() {
-      if (reduced.matches || active?.playState === 'running') return;
-      active = animate(icon);
-    }
-    section.addEventListener('pointerenter', event => {
-      if (event.pointerType === 'mouse' || (event.pointerType === 'pen' && !event.buttons)) play();
-    });
-    section.addEventListener('focusin', event => {
-      if (event.target.matches(':focus-visible') && !section.contains(event.relatedTarget)) play();
-    });
-  }
-
-  bind('.j-atom', icon => {
-    icon.querySelector('.j-core').animate(
-      {transform: ['scale(1)', 'scale(1.36)', 'scale(1)']}, {duration: 660, easing: 'ease-in-out'});
-    return icon.querySelector('.j-orbits').animate(
-      {transform: ['rotate(0deg)', 'rotate(180deg)']}, {duration: 820, easing: 'cubic-bezier(.4,0,.2,1)'});
-  });
-
-  bind('.j-person', icon => icon.querySelector('.j-check').animate([
-    {strokeDashoffset: '0px', transform: 'scale(1)'},
-    {strokeDashoffset: '1.2px', transform: 'scale(.95)', offset: .22},
-    {strokeDashoffset: '0px', transform: 'scale(1.13)', offset: .78},
-    {strokeDashoffset: '0px', transform: 'scale(1)'}
-  ], {duration: 560, easing: 'ease-in-out'}));
-
-  bind('.j-target', icon => {
-    icon.querySelector('.j-rings').animate(
-      {transform: ['scale(1)', 'scale(.93)', 'scale(1.07)', 'scale(1)']},
-      {duration: 340, delay: 250, easing: 'ease-out'});
-    return icon.querySelector('.j-arrow').animate([
-      {transform: 'translate(0,0)'},
-      {transform: 'translate(3px,-3px)', offset: .32},
-      {transform: 'translate(-.55px,.55px)', offset: .54},
-      {transform: 'translate(0,0)', offset: .78},
-      {transform: 'translate(0,0)'}
-    ], {duration: 590, easing: 'ease-in-out'});
-  });
-
-  bind('.j-envelope', icon => {
-    icon.querySelector('.j-note').animate([
-      {opacity: 0, transform: 'translateY(6px)'},
-      {opacity: 1, transform: 'translateY(-1px)', offset: .42},
-      {opacity: 1, transform: 'translateY(-1px)', offset: .58},
-      {opacity: 0, transform: 'translateY(6px)'}
-    ], {duration: 470, delay: 170, easing: 'ease-in-out'});
-    return icon.querySelector('.j-flap').animate(
-      {transform: ['scaleY(1)', 'scaleY(-.82)', 'scaleY(-.82)', 'scaleY(-.82)', 'scaleY(1)']},
-      {duration: 810, easing: 'ease-in-out'});
-  });
-})();
 </script>
 <script id="mobile-home-enhancements">
 /* Mobile-only progressive enhancement; desktop DOM and styles are restored on exit. */
@@ -2789,30 +2837,6 @@ function compactMobileContent() {
     on(nav, 'focusout', function (event) {
       if (toggle.checked && event.relatedTarget && !nav.contains(event.relatedTarget)) setOpen(false);
     });
-
-    // Explicit table roles keep row/column relationships when CSS reflows cells.
-    var table = document.querySelector('.st-table');
-    if (table) {
-      attribute(table, 'role', 'table');
-      attribute(table, 'aria-colcount', '5');
-      table.querySelectorAll('thead,tbody').forEach(function (group) { attribute(group, 'role', 'rowgroup'); });
-      table.querySelectorAll('tr').forEach(function (row) { attribute(row, 'role', 'row'); });
-      table.querySelectorAll('th').forEach(function (cell) { attribute(cell, 'role', 'columnheader'); });
-      table.querySelectorAll('tr').forEach(function (row) {
-        row.querySelectorAll('td').forEach(function (cell, i) {
-          attribute(cell, 'role', 'cell');
-          attribute(cell, 'aria-colindex', String(i + 1));
-          if (/^[\s\-–—]*$/.test(cell.textContent)) attribute(cell, 'data-mobile-empty', '');
-        });
-      });
-    }
-    var control = document.getElementById('stBtn');
-    if (control) {
-      function syncExpanded() { control.setAttribute('aria-expanded', String(control.classList.contains('open'))); }
-      remember(control, 'aria-expanded');
-      syncExpanded();
-      on(control, 'click', syncExpanded);
-    }
 
     restore.push(compactMobileContent());
     cssVariable(hero, '--mobile-photo-y');
