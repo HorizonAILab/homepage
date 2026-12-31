@@ -289,14 +289,19 @@ sup { font-size: .62em; }
   display: flex; align-items: center; gap: 6px;
 }
 .live {
-  width: 5px; height: 5px; border-radius: 50%; background: var(--green); position: relative; flex-shrink: 0;
+  position: relative; flex-shrink: 0;
+  width: 6px; height: 6px; border-radius: 50%;
+  background: linear-gradient(150deg, #20bc88, var(--green) 72%);
+  box-shadow: 0 0 0 1px rgba(255,255,255,.94);
 }
 .live::after {
   content: ""; position: absolute; inset: -3px; border-radius: 50%;
-  background: var(--green); opacity: 0;
-  animation: ping 2.4s ease-in-out infinite;
+  border: 2px solid var(--green); opacity: .16;
 }
-@keyframes ping { 0%,100%{transform:scale(.7);opacity:0;} 50%{transform:scale(1.4);opacity:.22;} }
+@media (prefers-reduced-motion: no-preference) {
+  .live::after { animation: join-pulse 3.2s ease-in-out infinite; }
+}
+@keyframes join-pulse { 0%, 100% { opacity: .11; } 50% { opacity: .22; } }
 
 .card-link {
   display: block;
@@ -644,7 +649,6 @@ sup { font-size: .62em; }
   font-size: 1.05rem; font-weight: 600; color: var(--ink);
   letter-spacing: -.01em; margin-bottom: 14px;
 }
-.join-card-title .live { width: 6px; height: 6px; }
 .join-card-title .zh { font-size: .75rem; font-weight: 400; color: var(--ink3); }
 .join-intro { font-size: .9rem; color: var(--ink2); line-height: 1.7; }
 .join-intro + .join-intro { margin-top: 10px; }
@@ -1226,7 +1230,11 @@ sup { font-size: .62em; }
     </div>
     <nav class="profile-links">
       <a href="https://scholar.google.com/citations?user=w0YDfhcAAAAJ" target="_blank" rel="noopener" class="plink">
-        <svg class="profile-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></svg>
+        <svg class="profile-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M12 0 0 9.5l4.8 3.8a8.1 8.1 0 0 1 14.4 0L24 9.5Z"/>
+          <circle cx="12" cy="17" r="6.8"/>
+          <path fill="#fff" opacity=".22" d="M12 0 0 9.5l4.8 3.8A8.1 8.1 0 0 1 12 8.9Z M5.2 17a6.8 6.8 0 0 1 13.6 0Z"/>
+        </svg>
         <span class="plink-main"><span class="plink-name">Google Scholar</span><span class="plink-sub">Citations &amp; publications</span></span>
       </a>
       <a href="https://dblp.org/pid/175/8608.html" target="_blank" rel="noopener" class="plink">
