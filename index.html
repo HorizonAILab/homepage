@@ -149,6 +149,24 @@ sup { font-size: .62em; }
   fill: currentColor;
 }
 
+/* Keep the slate silhouettes at rest. Ink changes are local to the mark. */
+.profile-icon { color: var(--ink2); transition: color .18s ease; }
+.profile-icon .opposite, .profile-icon .cap, .profile-icon .lens { transition: fill .18s ease; }
+.profile-icon .cap, .profile-icon .lens { fill: #fff; fill-opacity: .22; transition: fill .18s ease, fill-opacity .18s ease; }
+.plink:is(:hover,:focus-visible) .scholar-mark { color: #356ac3; }
+.plink:is(:hover,:focus-visible) .scholar-mark .cap { fill: #4285f4; fill-opacity: 1; }
+.plink:is(:hover,:focus-visible) .scholar-mark circle { fill: #a0c3ff; }
+.plink:is(:hover,:focus-visible) .scholar-mark .lens { fill: #76a7fa; fill-opacity: 1; }
+.scholar-mark circle { transition: fill .18s ease; }
+.plink:is(:hover,:focus-visible) .dblp-mark { color: #2581c4; }
+.plink:is(:hover,:focus-visible) .dblp-mark .opposite { fill: #ffd500; }
+.plink:is(:hover,:focus-visible) .rg-mark { color: #00ccbb; }
+.plink:is(:hover,:focus-visible) .gh-mark { color: #181717; }
+.plink:is(:hover,:focus-visible) .orcid-mark { color: #a6ce39; }
+@media (prefers-reduced-motion: reduce) {
+  .profile-icon, .plink .profile-icon > * { transition: none; }
+}
+
 .hero-right {
   padding-left: 44px;
   display: flex; flex-direction: column; gap: 18px;
@@ -774,102 +792,6 @@ sup { font-size: .62em; }
   .tch-desc { font-size: .78rem; }
 }
 
-/* A quiet, compact reading rail; two full papers and a preview on desktop. */
-.papers[hidden] { display: none; }
-.home-papers { --paper-gap: 24px; min-width: 0; font-family: var(--system-sans); }
-.mobile-paper-track {
-  display: flex; align-items: stretch; gap: var(--paper-gap); position: relative;
-  width: 100%; min-width: 0; overflow-x: auto; padding: 2px 0 4px;
-  scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
-  -webkit-overflow-scrolling: touch; scrollbar-width: none;
-}
-.mobile-paper-track::-webkit-scrollbar { display: none; }
-.mobile-paper-track:focus-visible { outline: 2px solid #6483aa; outline-offset: 4px; border-radius: 3px; }
-.mobile-paper { flex: 0 0 calc(100% - 72px); min-width: 0; scroll-snap-align: start; padding: 0; border: 0; background: none; box-shadow: none; }
-.home-paper-body { display: flex; flex-direction: column; min-width: 0; width: 100%; }
-.mobile-paper-meta { display: flex; align-items: baseline; gap: 10px; margin-bottom: 10px; font-size: 12px; letter-spacing: 0; }
-.mobile-paper-venue { color: #526b8a; font-weight: 600; }
-.mobile-paper-year { color: var(--ink3); font: 12px var(--system-sans); }
-.mobile-paper-title { color: var(--ink); font: 500 20px/1.4 var(--system-sans); letter-spacing: -.025em; overflow-wrap: break-word; text-wrap: balance; }
-.home-paper-authors-full { margin: 10px 0 0; color: var(--ink3); font-size: 13px; line-height: 1.6; }
-.home-paper-authors-full .is-me { color: #405673; font-weight: 500; }
-.home-paper-authors-full sup { margin-left: 1px; font-size: .65em; }
-.home-paper-abstract { margin: 12px 0 0; color: #647181; font-size: 13px; line-height: 1.65; text-wrap: pretty; }
-.paper-ending { white-space: nowrap; overflow-wrap: normal; }
-.home-paper-authors-full > span { white-space: nowrap; }
-.home-paper-figure { display: none; margin: 0; }
-.mobile-paper-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; margin-top: auto; padding-top: 8px; }
-.mobile-paper-links a { display: inline-flex; align-items: center; min-height: 36px; color: #526b8a; font-size: 13px; transition: color .18s var(--ease-out); }
-.mobile-paper-links a:hover { color: var(--blue2); text-decoration: underline; text-underline-offset: 4px; }
-.mobile-paper-links a:focus-visible, .mobile-paper-controls button:focus-visible, .home-paper-figure-link:focus-visible { outline: 2px solid #6483aa; outline-offset: 3px; border-radius: 2px; }
-.mobile-paper-tail { flex: 0 0 auto; width: 0; pointer-events: none; }
-.mobile-paper-progress { height: 1px; margin-top: 8px; background: #edf0f4; overflow: hidden; }
-.mobile-paper-progress-fill { display: block; width: 100%; height: 100%; background: #7d91ac; transform-origin: left center; transition: transform .24s var(--ease-out); }
-.mobile-papers-footer { display: flex; align-items: center; justify-content: flex-end; gap: 12px; padding-top: 2px; }
-
-.mobile-paper-controls { display: flex; align-items: center; gap: 0; }
-.mobile-paper-controls button { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; appearance: none; border: 0; border-radius: 6px; background: none; color: #526985; cursor: pointer; transition: color .18s var(--ease-out), background-color .18s var(--ease-out), transform .18s var(--ease-out); }
-.mobile-paper-controls button:active:not(:disabled) { transform: translateY(1px); }
-.mobile-paper-controls button:disabled { color: #c9d1da; cursor: default; }
-.mobile-paper-count { min-width: 50px; text-align: center; color: #8793a3; font: 12px var(--system-sans); font-variant-numeric: tabular-nums; }
-.publications-section .sec-head { margin-bottom: 14px; }
-.publications-section .sec-title { font-family: var(--system-sans); font-size: 23px; font-weight: 600; letter-spacing: -.025em; }
-
-@media (min-width: 761px) {
-  .publications-section.sec { padding-top: 40px; }
-  .publications-section + .anchor + .sec { padding-top: 44px; }
-  .home-papers .mobile-paper {
-    flex-basis: calc(40% - var(--paper-gap) * .8);
-    display: grid; grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "meta" "title" "authors" "abstract" "links";
-    grid-template-rows: auto auto auto auto auto; align-content: start;
-  }
-  .home-papers .mobile-paper.has-figure {
-    grid-template-columns: minmax(0, 1fr) 80px; column-gap: 10px;
-    grid-template-areas: "meta figure" "title title" "authors authors" "abstract abstract" "links links";
-  }
-  .home-papers .home-paper-body { display: contents; }
-  .home-papers .mobile-paper-meta { grid-area: meta; align-self: center; margin-bottom: 6px; }
-  .home-papers .mobile-paper-title { grid-area: title; font-size: 18px; line-height: 1.35; letter-spacing: -.02em; }
-  .home-papers .mobile-paper-authors { display: none; }
-  .home-paper-authors-full { grid-area: authors; margin-top: 5px; font-size: 12px; line-height: 1.5; text-wrap: pretty; }
-  .home-paper-abstract { grid-area: abstract; margin-top: 5px; font-size: 12.5px; line-height: 1.55; }
-  .home-papers .mobile-paper-title, .home-paper-authors-full, .home-paper-abstract { display: block; white-space: normal; overflow: visible; overflow-wrap: break-word; }
-  .home-papers .mobile-paper-links { grid-area: links; gap: 0 16px; padding-top: 3px; min-height: 35px; }
-  .home-papers .mobile-paper-links a { min-height: 32px; font-size: 12px; }
-  .home-paper-figure { display: block; grid-area: figure; align-self: center; width: 80px; height: 42px; margin-bottom: 6px; }
-  .home-paper-figure[hidden] { display: none; }
-  .home-paper-figure-link { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; padding: 3px; border-radius: 6px; background: #f7f9fc; transition: background-color .18s var(--ease-out); }
-  .home-paper-figure img { width: 100%; height: 100%; object-fit: contain; }
-  .home-papers .mobile-paper-tail { display: none; }
-}
-@media (min-width: 761px) and (max-width: 980px) {
-  .home-papers { --paper-gap: 20px; }
-  .home-papers .mobile-paper.has-figure { grid-template-columns: minmax(0, 1fr) 72px; column-gap: 10px; }
-  .home-papers .mobile-paper-title { font-size: 17px; }
-  .home-paper-figure { width: 72px; height: 40px; }
-}
-@media (hover: hover) and (pointer: fine) {
-  .mobile-paper-controls button:hover:not(:disabled), .home-paper-figure-link:hover { background: rgba(225,234,245,.55); color: #405f85; }
-}
-@media (max-width: 760px) {
-  .home-papers .home-paper-authors-full, .home-papers .home-paper-abstract, .home-papers .home-paper-figure { display: none; }
-  .home-papers .home-paper-body { flex: 1; }
-  .publications-section .sec-head { margin-bottom: 14px; }
-  .publications-section .sec-title { font-size: 22px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .mobile-paper-progress-fill, .mobile-paper-controls button, .mobile-paper-links a, .home-paper-figure-link { transition: none; }
-  .mobile-paper-controls button:active:not(:disabled) { transform: none; }
-  .mobile-paper-track { scroll-behavior: auto; }
-}
-@media print {
-  .home-papers { display: none; }
-  .papers-fallback { display: block !important; }
-  .papers-fallback .mobile-paper-track { display: block; overflow: visible; }
-  .papers-fallback .mobile-paper { break-inside: avoid; margin-bottom: 20px; }
-  .mobile-paper-progress, .mobile-paper-controls { display: none; }
-}
 </style>
 <style id="mobile-home-style">
 /* One mobile reading layer. Desktop styles remain untouched. */
@@ -1066,41 +988,6 @@ sup { font-size: .62em; }
   .nbadge { padding: 0; border: 0; background: none; font-family: var(--sans); font-size: 11.5px; letter-spacing: 0; color: var(--ink3); }
   .expand-wrap { margin-top: 4px; }
 
-  .home-papers, .mobile-papers { --paper-gap: 18px; min-width: 0; }
-  .mobile-paper-track {
-    display: flex; align-items: stretch; gap: var(--paper-gap); position: relative;
-    width: 100%; min-width: 0; overflow-x: auto; padding: 2px 0 4px;
-    scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
-    -webkit-overflow-scrolling: touch; scrollbar-width: none;
-  }
-  .mobile-paper-track::-webkit-scrollbar { display: none; }
-  .mobile-paper-track:focus-visible { outline: 2px solid #6483aa; outline-offset: 4px; border-radius: 3px; }
-  .mobile-paper {
-    flex: 0 0 calc(100% - 28px); min-width: 0; scroll-snap-align: start;
-    display: flex; flex-direction: column; align-items: flex-start;
-    padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none;
-  }
-  .home-papers .home-paper-body { display: flex; flex: 1; flex-direction: column; width: 100%; min-width: 0; }
-  .home-papers .home-paper-authors-full, .home-papers .home-paper-abstract, .home-papers .home-paper-figure { display: none; }
-  .mobile-paper-meta { display: flex; align-items: baseline; gap: 8px; margin-bottom: 6px; font-size: 12px; letter-spacing: 0; }
-  .mobile-paper-venue { font-weight: 600; color: #4d6583; }
-  .mobile-paper-year { font-family: var(--sans); font-size: 11.5px; color: var(--ink3); }
-  .mobile-paper-title { font: 500 17px/1.4 var(--sans); letter-spacing: -.02em; color: var(--ink); white-space: normal; overflow: visible; overflow-wrap: break-word; text-wrap: balance; }
-  .paper-ending { white-space: nowrap; overflow-wrap: normal; }
-  .mobile-paper-authors { margin: 6px 0 2px; color: var(--ink3); font-size: 12px; line-height: 1.6; text-wrap: pretty; }
-  .mobile-paper-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0; margin-top: auto; padding-top: 1px; }
-  .mobile-paper-links a { display: inline-flex; align-items: center; min-height: 40px; color: #536b8a; font-size: 13px; }
-  .mobile-paper-links a ~ a { display: none; }
-  .mobile-paper-links a:active { opacity: .65; }
-  .mobile-paper-tail { flex: 0 0 auto; width: 0; pointer-events: none; }
-  .mobile-paper-progress { height: 1px; margin-top: 6px; background: #edf0f4; overflow: hidden; }
-  .mobile-paper-progress-fill { display: block; width: 100%; height: 100%; background: #7d91ac; transform-origin: left center; transition: transform .24s var(--ease-out); }
-  .mobile-papers-footer { display: flex; align-items: center; justify-content: flex-end; gap: 10px; padding-top: 0; }
-
-  .mobile-paper-controls { display: flex; align-items: center; gap: 0; }
-  .mobile-paper-controls button { display: none; }
-  .mobile-paper-count { min-width: 40px; text-align: right; color: var(--ink3); font: 11.5px var(--sans); font-variant-numeric: tabular-nums; }
-
   .st-wrap { overflow: visible; border-radius: 0; box-shadow: none; }
   .st-table { display: block; min-width: 0; width: 100%; }
   .st-table thead { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -1167,8 +1054,6 @@ sup { font-size: .62em; }
   [data-v], .mobile-motion [data-v] { opacity: 1; transform: none; }
   .hero::before, .mobile-motion .photo img, .photo:hover img { transform: none; }
   .mobile-disclosure[open] > .mobile-disclosure-body { animation: none; }
-  .mobile-paper-progress-fill { transition: none; }
-  .mobile-paper-track { scroll-behavior: auto; }
 }
 </style>
 <style id="homepage-scroll-motion">
@@ -1194,6 +1079,153 @@ sup { font-size: .62em; }
 }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .page { animation: none; } }
+</style>
+<style id="selected-style">
+/* Selected publications */
+.publications-section { --sp-blue: #234974; --sp-line: #dfe6ee; }
+.publications-section.sec { padding-top: 40px; }
+.publications-section + .anchor + .sec { padding-top: 46px; }
+.publications-section .sec-head { align-items: center; margin-bottom: 20px; column-gap: 20px; }
+.publications-section .sec-title { font: 600 22px/1.4 var(--sans); letter-spacing: -.035em; }
+.publications-section a:focus-visible, .publications-section button:focus-visible,
+.sp-track:focus-visible { outline: 2px solid #6586b4; outline-offset: 3px; }
+.publications-section button { appearance: none; cursor: pointer; background: none; border: 0; font: inherit; color: inherit; }
+.sp-source { display: inline-flex; align-items: center; gap: 4px; min-height: 26px; font-size: 11.7px; font-weight: 500; color: #526c89; transition: color .18s ease; }
+.sp-source svg { flex: none; transition: transform .18s var(--ease-out); }
+.sp-source:hover { color: #245caa; }
+.sp-source:hover svg { transform: translate(1px,-1px); }
+
+.sp-track {
+  --columns: 3; --gutter: clamp(20px, 2.2vw, 32px);
+  display: flex; align-items: stretch; position: relative; gap: var(--gutter);
+  width: 100%; min-width: 0; overflow-x: auto; overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory; scrollbar-width: none; padding: 4px 0 3px;
+}
+.sp-track::-webkit-scrollbar { display: none; }
+.sp-item {
+  flex: 0 0 calc((100% + var(--gutter)) / var(--columns) - var(--gutter));
+  min-width: 0; display: flex; flex-direction: column; scroll-snap-align: none;
+}
+.sp-item.sp-stop { scroll-snap-align: start; }
+.sp-item:last-child { scroll-snap-align: end; }
+.publications-section .sp-figure {
+  position: relative; display: grid; place-items: center; width: 100%; aspect-ratio: 1.82;
+  border-radius: 10px; background: #fff; border: 1px solid var(--sp-line);
+  padding: 12px 14px; overflow: hidden; cursor: zoom-in; isolation: isolate;
+  transition: border-color .2s ease, background .2s ease;
+}
+.sp-figure img { position: absolute; inset: 7% 5%; width: 90%; height: 86%; object-fit: contain; transition: transform .35s var(--ease-out); }
+.sp-open {
+  display: grid; place-items: center; width: 27px; height: 27px; color: #385172;
+  background: rgba(255,255,255,.95); box-shadow: 0 1px 5px #1528421c; border: 1px solid #e5ebf1;
+  border-radius: 7px; opacity: 0; position: absolute; right: 8px; bottom: 8px;
+  transform: translateY(2px); transition: opacity .18s, transform .18s;
+}
+.sp-figure:is(:hover,:focus-visible) .sp-open { opacity: 1; transform: none; }
+.publications-section .sp-figure:is(:hover,:focus-visible) { border-color: #aec2dc; }
+.sp-figure:is(:hover,:focus-visible) img { transform: scale(1.045); }
+.sp-line, .sp-ref, .sp-links { display: flex; align-items: center; flex-wrap: wrap; }
+.sp-line { justify-content: space-between; min-height: 27px; gap: 1px 9px; margin-top: 11px; }
+.sp-ref { gap: 8px; color: var(--ink3); font-size: 12px; line-height: 1.5; font-variant-numeric: tabular-nums; }
+.sp-ref strong { color: var(--sp-blue); font-weight: 600; letter-spacing: .015em; }
+.sp-ref time { display: flex; gap: 8px; align-items: center; }
+.sp-ref time::before { content: ""; border-radius: 50%; width: 3px; height: 3px; background: #aab8c8; }
+.sp-links { gap: 2px 14px; }
+.sp-ttl { margin: 5px 0 0; font-size: 16.5px; font-weight: 550; line-height: 1.38; color: #161f2c; }
+.publications-section .sp-ttl button { display: block; text-align: left; letter-spacing: -.022em; overflow-wrap: anywhere; text-wrap: pretty; transition: color .18s; }
+.publications-section .sp-ttl button:hover { color: var(--blue3); }
+.sp-by { margin-top: 8px; font-size: 12.5px; line-height: 1.55; color: #667182; text-wrap: pretty; overflow-wrap: anywhere; }
+.sp-by .sp-me { color: var(--sp-blue); font-weight: 550; }
+.sp-by sup { font-size: .67em; line-height: 0; margin-left: 1px; }
+.sp-abstract { font-size: 14px; line-height: 1.65; color: #46566c; margin: 12px 0 0; }
+.sp-nav { display: flex; align-items: center; gap: 10px; }
+.sp-nav .sp-count { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.sp-count { display: flex; align-items: baseline; gap: 6px; font-size: 12px; color: #728094; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sp-count b { font-weight: 550; color: var(--sp-blue); }
+.sp-bars { display: flex; align-items: center; }
+.publications-section .sp-bar { height: 34px; width: 26px; padding: 0 2px; display: flex; align-items: center; justify-content: center; }
+.sp-bar::before { content: ""; width: 100%; height: 3px; border-radius: 3px; background: #e2e8ef; transition: background .18s; }
+.sp-bar:hover::before { background: #aebdd1; }
+.sp-bar[aria-current=true]::before { background: #466891; }
+.sp-switch { display: flex; gap: 8px; align-items: center; }
+.publications-section .sp-arrow {
+  display: inline-flex; height: 34px; width: 34px; justify-content: center; align-items: center;
+  border-radius: 50%; border: 1px solid #d5deea; color: var(--sp-blue);
+  transition: color .18s, border-color .18s, background .18s, transform .18s;
+}
+.publications-section .sp-arrow:hover:not(:disabled) { background: #f1f5fa; border-color: #b0c4da; }
+.publications-section .sp-arrow:active:not(:disabled) { transform: scale(.95); }
+.publications-section .sp-arrow:disabled { color: #aeb9c8; border-color: #e6ebf1; cursor: default; }
+.sp-nav[hidden], .sp-figure[hidden] { display: none; }
+.sp-view {
+  width: min(1060px,94vw); max-width: none; max-height: 94dvh; margin: auto; padding: 0;
+  color: var(--ink); background: #fff; border-radius: 16px; border: 0;
+  box-shadow: 0 20px 80px #0e1f3e30; overscroll-behavior: contain;
+}
+.sp-view::backdrop { background: rgba(14,25,42,.58); }
+.sp-view[open] { animation: sp-show .2s var(--ease-out); }
+@keyframes sp-show { from { opacity: .45; transform: translateY(4px) scale(.99); } }
+html:has(.sp-view[open]) { overflow: hidden; scrollbar-gutter: stable; }
+.sp-viewbar { display: flex; align-items: center; justify-content: space-between; padding: 13px 22px; border-bottom: 1px solid var(--sp-line); background: #fff; position: sticky; top: 0; z-index: 1; }
+.sp-viewbar .sp-count { margin-right: 6px; }
+.sp-view .sp-close { border-color: transparent; background: #f1f4f8; margin-left: 8px; }
+.sp-viewbody { padding: 20px 28px 26px; }
+.sp-viewbody h3 { font-size: clamp(18px,2vw,23px); font-weight: 560; line-height: 1.3; letter-spacing: -.025em; text-wrap: pretty; }
+.sp-viewbody .sp-links { margin-top: 12px; gap: 18px; }
+.sp-viewbody .sp-source { font-size: 13px; color: var(--blue2); }
+.sp-viewbody .sp-by { font-size: 13.5px; }
+.publications-section .sp-zoom { cursor: zoom-in; display: block; width: 100%; overflow: auto; border-radius: 5px; margin: 0 0 20px; max-height: 51dvh; }
+.sp-zoom img { margin: auto; display: block; object-fit: contain; max-height: 50dvh; width: 100%; }
+.publications-section .sp-zoom[aria-pressed=true] { cursor: zoom-out; }
+.sp-zoom[aria-pressed=true] img { width: auto; min-width: 135%; max-width: none; max-height: none; }
+@media (max-width: 945px) {
+  .sp-track { --columns: 2; overflow-y: hidden; }
+  /* Only the visible papers determine the row height. */
+  .sp-item { display: block; }
+  .sp-item[inert] { contain: size; }
+  .publications-section .sp-bar { width: 24px; }
+}
+@media (min-width: 651px) and (max-width: 730px) {
+  .publications-section .sec-head { column-gap: 14px; }
+  .sp-nav { gap: 6px; }
+}
+@media (max-width: 650px) {
+  .sp-track { --columns: 1; --gutter: 18px; }
+  .publications-section.sec { padding-top: 32px; }
+  .publications-section + .anchor + .sec { padding-top: 36px; }
+  .publications-section .sec-head { min-height: 36px; margin-bottom: 12px; column-gap: 8px; }
+  .publications-section .sec-title { font-size: clamp(17px,5.1vw,20px); }
+  .sp-ttl { font-size: 17px; }
+  .publications-section .sp-figure { aspect-ratio: 1.93; }
+  .sp-figure img { inset: 6% 4%; width: 92%; height: 88%; }
+  .sp-nav { margin-top: 12px; gap: 8px; }
+  .sp-nav .sp-count { position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
+  .sp-bars { flex: 1; min-width: 0; }
+  .publications-section .sp-bar { flex: 1; min-width: 0; padding: 0 1.5px; }
+  .sp-bar::before { height: 2px; }
+  .sp-by { font-size: 13px; }
+  .publications-section .sp-arrow { width: 38px; height: 38px; }
+  .sp-viewbar { padding: 11px 14px; }
+  .sp-viewbody { padding: 14px 16px 20px; }
+  .sp-view .sp-close { margin-left: 1px; }
+  .sp-view .sp-switch { gap: 5px; }
+  .sp-view .sp-count { margin-right: 2px; }
+  .sp-viewbody .sp-by { font-size: 12.5px; }
+  .sp-zoom img { max-height: 36dvh; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .publications-section *, .publications-section *::before { transition: none !important; animation: none !important; }
+}
+.papers-fallback[hidden] { display: none; }
+.papers-fallback article { padding: 16px 0; border-bottom: 1px solid var(--border); }
+.papers-fallback .mobile-paper-authors, .papers-fallback figure { display: none; }
+.papers-fallback .mobile-paper-meta span + span, .papers-fallback a + a { margin-left: 9px; }
+.papers-fallback .home-paper-authors-full, .papers-fallback .home-paper-abstract { color: var(--ink2); font-size: 13px; }
+@media print {
+  .sp-gallery, .sp-view, .sp-nav { display: none; }
+  .papers-fallback[hidden] { display: block; }
+  .papers-fallback article { break-inside: avoid; }
+}
 </style>
 </head>
 <body>
@@ -1230,27 +1262,28 @@ sup { font-size: .62em; }
     </div>
     <nav class="profile-links">
       <a href="https://scholar.google.com/citations?user=w0YDfhcAAAAJ" target="_blank" rel="noopener" class="plink">
-        <svg class="profile-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <svg class="profile-icon scholar-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
           <path d="M12 0 0 9.5l4.8 3.8a8.1 8.1 0 0 1 14.4 0L24 9.5Z"/>
           <circle cx="12" cy="17" r="6.8"/>
-          <path fill="#fff" opacity=".22" d="M12 0 0 9.5l4.8 3.8A8.1 8.1 0 0 1 12 8.9Z M5.2 17a6.8 6.8 0 0 1 13.6 0Z"/>
+          <path class="cap" d="M12 0 0 9.5l4.8 3.8A8.1 8.1 0 0 1 12 8.9Z"/>
+          <path class="lens" d="M5.2 17a6.8 6.8 0 0 1 13.6 0Z"/>
         </svg>
         <span class="plink-main"><span class="plink-name">Google Scholar</span><span class="plink-sub">Citations &amp; publications</span></span>
       </a>
       <a href="https://dblp.org/pid/175/8608.html" target="_blank" rel="noopener" class="plink">
-        <svg class="profile-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.075.002c-.096.013-.154.092-.094.31L4.97 7.73 3.1 8.6s-.56.26-.4.85l2.45 9.159s.16.59.72.33l6.169-2.869 1.3-.61s.52-.24.42-.79l-.01-.06-1.13-4.22-.658-2.45-.672-2.49v-.04s-.16-.59-.84-1L3.5.141s-.265-.16-.425-.139zM18.324 5.03a.724.724 0 0 0-.193.06l-5.602 2.6.862 3.2 1.09 4.08.01.06c.05.47-.411.79-.411.79l-1.88.87.5 1.89.04.1c.07.17.28.6.81.91l6.95 4.269s.68.41.52-.17l-1.981-7.4 1.861-.86s.56-.26.4-.85L18.85 5.42s-.116-.452-.526-.39z"/></svg>
+        <svg class="profile-icon dblp-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.075.002c-.096.013-.154.092-.094.31L4.97 7.73 3.1 8.6s-.56.26-.4.85l2.45 9.159s.16.59.72.33l6.169-2.869 1.3-.61s.52-.24.42-.79l-.01-.06-1.13-4.22-.658-2.45-.672-2.49v-.04s-.16-.59-.84-1L3.5.141s-.265-.16-.425-.139z"/><path class="opposite" d="M18.324 5.03a.724.724 0 0 0-.193.06l-5.602 2.6.862 3.2 1.09 4.08.01.06c.05.47-.411.79-.411.79l-1.88.87.5 1.89.04.1c.07.17.28.6.81.91l6.95 4.269s.68.41.52-.17l-1.981-7.4 1.861-.86s.56-.26.4-.85L18.85 5.42s-.116-.452-.526-.39z"/></svg>
         <span class="plink-main"><span class="plink-name">DBLP</span><span class="plink-sub">CS bibliography</span></span>
       </a>
       <a href="https://www.researchgate.net/profile/Tingjin-Luo" target="_blank" rel="noopener" class="plink">
-        <svg class="profile-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.586 0c-.818 0-1.508.19-2.073.565-.563.377-.97.936-1.213 1.68a3.193 3.193 0 0 0-.112.437 8.365 8.365 0 0 0-.078.53 9 9 0 0 0-.05.727c-.01.282-.013.621-.013 1.016a31.121 31.123 0 0 0 .014 1.017 9 9 0 0 0 .05.727 7.946 7.946 0 0 0 .077.53h-.005a3.334 3.334 0 0 0 .113.438c.245.743.65 1.303 1.214 1.68.565.376 1.256.564 2.075.564.8 0 1.536-.213 2.105-.603.57-.39.94-.916 1.175-1.65.076-.235.135-.558.177-.93a10.9 10.9 0 0 0 .043-1.207v-.82c0-.095-.047-.142-.14-.142h-3.064c-.094 0-.14.047-.14.141v.956c0 .094.046.14.14.14h1.666c.056 0 .084.03.084.086 0 .36 0 .62-.036.865-.038.244-.1.447-.147.606-.108.385-.348.664-.638.876-.29.212-.738.35-1.227.35-.545 0-.901-.15-1.21-.353-.306-.203-.517-.454-.67-.915a3.136 3.136 0 0 1-.147-.762 17.366 17.367 0 0 1-.034-.656c-.01-.26-.014-.572-.014-.939a26.401 26.403 0 0 1 .014-.938 15.821 15.822 0 0 1 .035-.656 3.19 3.19 0 0 1 .148-.76 1.89 1.89 0 0 1 .742-1.01c.344-.244.593-.352 1.137-.352.508 0 .815.096 1.144.303.33.207.528.492.764.925.047.094.111.118.198.07l1.044-.43c.075-.048.09-.115.042-.199a3.549 3.549 0 0 0-.466-.742 3 3 0 0 0-.679-.607 3.313 3.313 0 0 0-.903-.41A4.068 4.068 0 0 0 19.586 0zM8.217 5.836c-1.69 0-3.036.086-4.297.086-1.146 0-2.291 0-3.007-.029v.831l1.088.2c.744.144 1.174.488 1.174 2.264v11.288c0 1.777-.43 2.12-1.174 2.263l-1.088.2v.832c.773-.029 2.12-.086 3.465-.086 1.29 0 2.951.057 3.667.086v-.831l-1.49-.2c-.773-.115-1.174-.487-1.174-2.264v-4.784c.688.057 1.29.057 2.206.057 1.748 3.123 3.41 5.472 4.355 6.56.86 1.032 2.177 1.691 3.839 1.691.487 0 1.003-.086 1.318-.23v-.744c-1.031 0-2.063-.716-2.808-1.518-1.26-1.376-2.95-3.582-4.355-6.074 2.32-.545 4.04-2.722 4.04-4.9 0-3.208-2.492-4.698-5.758-4.698zm-.515 1.29c2.406 0 3.839 1.26 3.839 3.552 0 2.263-1.547 3.782-4.097 3.782-.974 0-1.404-.03-2.063-.086v-7.19c.66-.059 1.547-.059 2.32-.059z"/></svg>
+        <svg class="profile-icon rg-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.586 0c-.818 0-1.508.19-2.073.565-.563.377-.97.936-1.213 1.68a3.193 3.193 0 0 0-.112.437 8.365 8.365 0 0 0-.078.53 9 9 0 0 0-.05.727c-.01.282-.013.621-.013 1.016a31.121 31.123 0 0 0 .014 1.017 9 9 0 0 0 .05.727 7.946 7.946 0 0 0 .077.53h-.005a3.334 3.334 0 0 0 .113.438c.245.743.65 1.303 1.214 1.68.565.376 1.256.564 2.075.564.8 0 1.536-.213 2.105-.603.57-.39.94-.916 1.175-1.65.076-.235.135-.558.177-.93a10.9 10.9 0 0 0 .043-1.207v-.82c0-.095-.047-.142-.14-.142h-3.064c-.094 0-.14.047-.14.141v.956c0 .094.046.14.14.14h1.666c.056 0 .084.03.084.086 0 .36 0 .62-.036.865-.038.244-.1.447-.147.606-.108.385-.348.664-.638.876-.29.212-.738.35-1.227.35-.545 0-.901-.15-1.21-.353-.306-.203-.517-.454-.67-.915a3.136 3.136 0 0 1-.147-.762 17.366 17.367 0 0 1-.034-.656c-.01-.26-.014-.572-.014-.939a26.401 26.403 0 0 1 .014-.938 15.821 15.822 0 0 1 .035-.656 3.19 3.19 0 0 1 .148-.76 1.89 1.89 0 0 1 .742-1.01c.344-.244.593-.352 1.137-.352.508 0 .815.096 1.144.303.33.207.528.492.764.925.047.094.111.118.198.07l1.044-.43c.075-.048.09-.115.042-.199a3.549 3.549 0 0 0-.466-.742 3 3 0 0 0-.679-.607 3.313 3.313 0 0 0-.903-.41A4.068 4.068 0 0 0 19.586 0zM8.217 5.836c-1.69 0-3.036.086-4.297.086-1.146 0-2.291 0-3.007-.029v.831l1.088.2c.744.144 1.174.488 1.174 2.264v11.288c0 1.777-.43 2.12-1.174 2.263l-1.088.2v.832c.773-.029 2.12-.086 3.465-.086 1.29 0 2.951.057 3.667.086v-.831l-1.49-.2c-.773-.115-1.174-.487-1.174-2.264v-4.784c.688.057 1.29.057 2.206.057 1.748 3.123 3.41 5.472 4.355 6.56.86 1.032 2.177 1.691 3.839 1.691.487 0 1.003-.086 1.318-.23v-.744c-1.031 0-2.063-.716-2.808-1.518-1.26-1.376-2.95-3.582-4.355-6.074 2.32-.545 4.04-2.722 4.04-4.9 0-3.208-2.492-4.698-5.758-4.698zm-.515 1.29c2.406 0 3.839 1.26 3.839 3.552 0 2.263-1.547 3.782-4.097 3.782-.974 0-1.404-.03-2.063-.086v-7.19c.66-.059 1.547-.059 2.32-.059z"/></svg>
         <span class="plink-main"><span class="plink-name">ResearchGate</span><span class="plink-sub">Profile &amp; preprints</span></span>
       </a>
       <a href="https://github.com/HorizonAILab" target="_blank" rel="noopener" class="plink">
-        <svg class="profile-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+        <svg class="profile-icon gh-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
         <span class="plink-main"><span class="plink-name">HorizonAILab</span><span class="plink-sub">Code &amp; projects</span></span>
       </a>
       <a href="https://orcid.org/0000-0002-8171-3971" target="_blank" rel="noopener" class="plink">
-        <svg class="profile-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.025-5.325 5.025h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 4.022-2.484 4.022-3.722 0-2.016-1.284-3.722-4.097-3.722h-2.222z"/></svg>
+        <svg class="profile-icon orcid-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.025-5.325 5.025h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 4.022-2.484 4.022-3.722 0-2.016-1.284-3.722-4.097-3.722h-2.222z"/></svg>
         <span class="plink-main"><span class="plink-name">ORCID</span><span class="plink-sub">0000-0002-8171-3971</span></span>
       </a>
     </nav>
@@ -1386,7 +1419,7 @@ sup { font-size: .62em; }
 <a id="publications" class="anchor"></a>
 <section class="sec publications-section" aria-labelledby="selectedPapersTitle">
   <div class="sec-head"><h2 class="sec-title" id="selectedPapersTitle">Selected publications</h2></div>
-  <div class="papers papers-fallback home-papers"><div class="mobile-paper-track" role="list" tabindex="0" aria-label="Representative publications"><article class="mobile-paper has-figure" role="listitem" aria-posinset="1" aria-setsize="9"><div class="home-paper-body"><p class="mobile-paper-meta"><span class="mobile-paper-venue" title="IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)">CVPR</span><span class="mobile-paper-year">2026</span></p><h3 class="mobile-paper-title">Trust-calibrated Collaborative Learning for Long-Tailed <span class="paper-ending">Visual Recognition</span></h3><p class="mobile-paper-authors">Hao Zhou, <span class="paper-ending">Tingjin Luo</span></p><p class="home-paper-authors-full"><span>Hao Zhou</span>, <span class="is-me">Tingjin Luo<sup aria-label="corresponding author">#</sup></span></p><p class="home-paper-abstract">Calibrates trust between experts to balance head and tail classes in long-tailed <span class="paper-ending">visual recognition.</span></p></div><figure class="home-paper-figure"><a class="home-paper-figure-link" href="./images/pub_figs/CVPR2026Trust.png" target="_blank" rel="noopener noreferrer" aria-label="Open figure for Trust-calibrated Collaborative Learning for Long-Tailed Visual Recognition"><img src="./images/pub_figs/CVPR2026Trust.png" alt="Figure for Trust-calibrated Collaborative Learning for Long-Tailed Visual Recognition" loading="lazy" decoding="async"></a></figure></article><article class="mobile-paper has-figure" role="listitem" aria-posinset="2" aria-setsize="9"><div class="home-paper-body"><p class="mobile-paper-meta"><span class="mobile-paper-venue" title="ACM SIGKDD Conference on Knowledge Discovery &amp; Data Mining (KDD)">KDD</span><span class="mobile-paper-year">2026</span></p><h3 class="mobile-paper-title">Deep Partial Label Feature Selection with Cluster-<span class="paper-ending">Guided Disambiguation</span></h3><p class="mobile-paper-authors">Tingjin Luo, Mengyuan Tong, <span class="paper-ending">et al.</span></p><p class="home-paper-authors-full"><span class="is-me">Tingjin Luo</span>, <span>Mengyuan Tong</span>, <span>Qingchang Shu</span>, <span>Yueyin Liu</span>, <span>Hao Zhou</span>, <span>Zheng Wang</span></p><p class="home-paper-abstract">Combines cluster-guided disambiguation and deep feature selection to learn from <span class="paper-ending">partial-label data.</span></p></div><figure class="home-paper-figure"><a class="home-paper-figure-link" href="./images/pub_figs/KDD2026DPLFS.png" target="_blank" rel="noopener noreferrer" aria-label="Open figure for Deep Partial Label Feature Selection with Cluster-Guided Disambiguation"><img src="./images/pub_figs/KDD2026DPLFS.png" alt="Figure for Deep Partial Label Feature Selection with Cluster-Guided Disambiguation" loading="lazy" decoding="async"></a></figure></article><article class="mobile-paper has-figure" role="listitem" aria-posinset="3" aria-setsize="9"><div class="home-paper-body"><p class="mobile-paper-meta"><span class="mobile-paper-venue" title="IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)">CVPR</span><span class="mobile-paper-year">2025</span></p><h3 class="mobile-paper-title">Devils in Middle Layers of Large Vision-Language Models: Interpreting, Detecting and Mitigating Object Hallucinations via <span class="paper-ending">Attention Lens</span></h3><p class="mobile-paper-authors">Zhangqi Jiang, Junkai Chen, <span class="paper-ending">et al.</span></p><p class="home-paper-authors-full"><span>Zhangqi Jiang</span>, <span>Junkai Chen</span>, <span>Beier Zhu</span>, <span class="is-me">Tingjin Luo<sup aria-label="corresponding author">#</sup></span>, <span>Yankun Shen</span>, <span>Xu Yang<sup aria-label="corresponding author">#</sup></span></p><p class="home-paper-abstract">Uses middle-layer attention to detect and mitigate object hallucinations in vision-language models <span class="paper-ending">without retraining.</span></p><div class="mobile-paper-links"><a href="http://arxiv.org/abs/2411.16724" target="_blank" rel="noopener noreferrer">arXiv</a></div></div><figure class="home-paper-figure"><a class="home-paper-figure-link" href="./images/pub_figs/CVPR2025thumbnail.png" target="_blank" rel="noopener noreferrer" aria-label="Open figure for Devils in Middle Layers of Large Vision-Language Models: Interpreting, Detecting and Mitigating Object Hallucinations via Attention Lens"><img src="./images/pub_figs/CVPR2025thumbnail.png" alt="Figure for Devils in Middle Layers of Large Vision-Language Models: Interpreting, Detecting and Mitigating Object Hallucinations via Attention Lens" loading="lazy" decoding="async"></a></figure></article><article class="mobile-paper has-figure" role="listitem" aria-posinset="4" aria-setsize="9"><div class="home-paper-body"><p class="mobile-paper-meta"><span class="mobile-paper-venue" title="IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)">CVPR</span><span class="mobile-paper-year">2025</span></p><h3 class="mobile-paper-title">Deep Multi-View Multi-Label Learning with Incomplete Views and <span class="paper-ending">Noisy Labels</span></h3><p class="mobile-paper-authors">Quanjiang Li, Tingjin Luo, <span class="paper-ending">et al.</span></p><p class="home-paper-authors-full"><span>Quanjiang Li</span>, <span class="is-me">Tingjin Luo<sup aria-label="corresponding author">#</sup></span>, <span>Jiahui Liao</span></p><p class="home-paper-abstract">Uses information-bottleneck theory and cycle-consistent estimation to learn from incomplete views and <span class="paper-ending">noisy labels.</span></p><div class="mobile-paper-links"><a href="http://openaccess.thecvf.com/content/CVPR2025/papers/Li_Theory-Inspired_Deep_Multi-View_Multi-Label_Learning_With_Incomplete_Views_and_Noisy_Labels_CVPR_2025_paper.pdf" target="_blank" rel="noopener noreferrer">PDF</a></div></div><figure class="home-paper-figure"><a class="home-paper-figure-link" href="./images/pub_figs/CVPR2025DMMIvNL.png" target="_blank" rel="noopener noreferrer" aria-label="Open figure for Deep Multi-View Multi-Label Learning with Incomplete Views and Noisy Labels"><img src="./images/pub_figs/CVPR2025DMMIvNL.png" alt="Figure for Deep Multi-View Multi-Label Learning with Incomplete Views and Noisy Labels" loading="lazy" decoding="async"></a></figure></article><article class="mobile-paper has-figure" role="listitem" aria-posinset="5" aria-setsize="9"><div class="home-paper-body"><p class="mobile-paper-meta"><span class="mobile-paper-venue" title="IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI)">TPAMI</span><span class="mobile-paper-year">2025</span></p><h3 class="mobile-paper-title">Exploring the Essence of Relationships for Scene Graph Generation via Causal Features <span class="paper-ending">Enhancement Network</span></h3><p class="mobile-paper-authors">Hao Zhou, Tingjin Luo, <span class="paper-ending">et al.</span></p><p class="home-paper-authors-full"><span>Hao Zhou</span>, <span class="is-me">Tingjin Luo<sup aria-label="corresponding author">#</sup></span>, <span>Jun Zhang</span>, <span>Guoli Li</span></p><p class="home-paper-abstract">Uses causal feature enhancement to reduce object bias in relationship prediction for scene <span class="paper-ending">graph generation.</span></p><div class="mobile-paper-links"><a href="https://ieeexplore.ieee.org/document/9858006" target="_blank" rel="noopener noreferrer">Paper</a></div></div><figure class="home-paper-figure"><a class="home-paper-figure-link" href="./images/pub_figs/TPAMI2025CFEN.png" target="_blank" rel="noopener noreferrer" aria-label="Open figure for Exploring the Essence of Relationships for Scene Graph Generation via Causal Features Enhancement Network"><img src="./images/pub_figs/TPAMI2025CFEN.png" alt="Figure for Exploring the Essence of Relationships for Scene Graph Generation via Causal Features Enhancement Network" loading="lazy" decoding="async"></a></figure></article><article class="mobile-paper has-figure" role="listitem" aria-posinset="6" aria-setsize="9"><div class="home-paper-body"><p class="mobile-paper-meta"><span class="mobile-paper-venue" title="AAAI Conference on Artificial Intelligence (AAAI)">AAAI</span><span class="mobile-paper-year">2024</span></p><h3 class="mobile-paper-title">Deep Incomplete Multi-View Learning Network with Insufficient <span class="paper-ending">Label Information</span></h3><p class="mobile-paper-authors">Zhangqi Jiang, Tingjin Luo, <span class="paper-ending">et al.</span></p><p class="home-paper-authors-full"><span>Zhangqi Jiang</span>, <span class="is-me">Tingjin Luo<sup aria-label="corresponding author">#</sup></span>, <span>Xinyan Liang</span></p><p class="home-paper-abstract">Uses graph networks and semi-supervised learning to learn from incomplete views and <span class="paper-ending">limited labels.</span></p><div class="mobile-paper-links"><a href="https://ojs.aaai.org/index.php/AAAI/article/view/29189" target="_blank" rel="noopener noreferrer">Paper</a><a href="https://github.com/ZhangqiJiang07/code_DIMvLN" target="_blank" rel="noopener noreferrer">Code</a></div></div><figure class="home-paper-figure"><a class="home-paper-figure-link" href="./images/pub_figs/AAAI2024DIMvLN.png" target="_blank" rel="noopener noreferrer" aria-label="Open figure for Deep Incomplete Multi-View Learning Network with Insufficient Label Information"><img src="./images/pub_figs/AAAI2024DIMvLN.png" alt="Figure for Deep Incomplete Multi-View Learning Network with Insufficient Label Information" loading="lazy" decoding="async"></a></figure></article><article class="mobile-paper has-figure" role="listitem" aria-posinset="7" aria-setsize="9"><div class="home-paper-body"><p class="mobile-paper-meta"><span class="mobile-paper-venue" title="ACM International Conference on Multimedia (ACM MM)">ACM MM</span><span class="mobile-paper-year">2024</span></p><h3 class="mobile-paper-title">Imbalanced Multi-instance Multi-label Learning via Coding Ensemble and <span class="paper-ending">Adaptive Thresholds</span></h3><p class="mobile-paper-authors">Xinyue Zhang, Tingjin Luo, <span class="paper-ending">et al.</span></p><p class="home-paper-authors-full"><span>Xinyue Zhang</span>, <span class="is-me">Tingjin Luo<sup aria-label="corresponding author">#</sup></span>, <span>Yueying Liu</span>, <span>Chenping Hou</span></p><p class="home-paper-abstract">Uses coding ensembles and adaptive label thresholds to address imbalance in multi-instance <span class="paper-ending">multi-label learning.</span></p><div class="mobile-paper-links"><a href="https://dl.acm.org/doi/10.1145/3664647.3680911" target="_blank" rel="noopener noreferrer">Paper</a></div></div><figure class="home-paper-figure"><a class="home-paper-figure-link" href="./images/pub_figs/ACMMM2024IMIMLC.png" target="_blank" rel="noopener noreferrer" aria-label="Open figure for Imbalanced Multi-instance Multi-label Learning via Coding Ensemble and Adaptive Thresholds"><img src="./images/pub_figs/ACMMM2024IMIMLC.png" alt="Figure for Imbalanced Multi-instance Multi-label Learning via Coding Ensemble and Adaptive Thresholds" loading="lazy" decoding="async"></a></figure></article><article class="mobile-paper has-figure" role="listitem" aria-posinset="8" aria-setsize="9"><div class="home-paper-body"><p class="mobile-paper-meta"><span class="mobile-paper-venue" title="IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI)">TPAMI</span><span class="mobile-paper-year">2023</span></p><h3 class="mobile-paper-title">Debiased Scene Graph Generation for Dual <span class="paper-ending">Imbalance Learning</span></h3><p class="mobile-paper-authors">Hao Zhou, Jun Zhang, <span class="paper-ending">et al.</span></p><p class="home-paper-authors-full"><span>Hao Zhou</span>, <span>Jun Zhang<sup aria-label="corresponding author">#</sup></span>, <span class="is-me">Tingjin Luo<sup aria-label="corresponding author">#</sup></span>, <span>Yazhou Yang</span>, <span>Jun Lei</span></p><p class="home-paper-abstract">Uses a bias-resistance loss and causal intervention tree to tackle dual imbalance in scene <span class="paper-ending">graph generation.</span></p><div class="mobile-paper-links"><a href="https://ieeexplore.ieee.org/document/9858006" target="_blank" rel="noopener noreferrer">Paper</a><a href="https://github.com/zhouhao0515/unbiasedSGG-DSDI" target="_blank" rel="noopener noreferrer">Code</a></div></div><figure class="home-paper-figure"><a class="home-paper-figure-link" href="./images/pub_figs/TPAMI2023DSDI.png" target="_blank" rel="noopener noreferrer" aria-label="Open figure for Debiased Scene Graph Generation for Dual Imbalance Learning"><img src="./images/pub_figs/TPAMI2023DSDI.png" alt="Figure for Debiased Scene Graph Generation for Dual Imbalance Learning" loading="lazy" decoding="async"></a></figure></article><article class="mobile-paper has-figure" role="listitem" aria-posinset="9" aria-setsize="9"><div class="home-paper-body"><p class="mobile-paper-meta"><span class="mobile-paper-venue" title="ACM SIGKDD Conference on Knowledge Discovery &amp; Data Mining (KDD)">KDD</span><span class="mobile-paper-year">2017</span></p><h3 class="mobile-paper-title">Functional Annotation of Human Protein Coding Isoforms via Non-convex <span class="paper-ending">Multi-Instance Learning</span></h3><p class="mobile-paper-authors">Tingjin Luo, Weizhong Zhang, <span class="paper-ending">et al.</span></p><p class="home-paper-authors-full"><span class="is-me">Tingjin Luo</span>, <span>Weizhong Zhang</span>, <span>Shuang Qiu</span>, <span>Yang Yang</span>, <span>Dongyun Yi</span>, <span>Guangtao Wang</span>, <span>Jieping Ye<sup aria-label="corresponding author">#</sup></span>, <span>Jie Wang<sup aria-label="corresponding author">#</sup></span></p><p class="home-paper-abstract">Uses non-convex multi-instance learning and sparse simplex projection to annotate protein-coding <span class="paper-ending">isoform functions.</span></p><div class="mobile-paper-links"><a href="https://dl.acm.org/doi/10.1145/3097983.3097984" target="_blank" rel="noopener noreferrer">Paper</a><a href="https://github.com/HorizonAILab/Paper_Code" target="_blank" rel="noopener noreferrer">Code</a><a href="https://videolectures.net/videos/kdd2017_luo_human_protein_coding" target="_blank" rel="noopener noreferrer">Video</a></div></div><figure class="home-paper-figure"><a class="home-paper-figure-link" href="./images/pub_figs/ACMKDD2017WLRM.png" target="_blank" rel="noopener noreferrer" aria-label="Open figure for Functional Annotation of Human Protein Coding Isoforms via Non-convex Multi-Instance Learning"><img src="./images/pub_figs/ACMKDD2017WLRM.png" alt="Figure for Functional Annotation of Human Protein Coding Isoforms via Non-convex Multi-Instance Learning" loading="lazy" decoding="async"></a></figure></article></div></div>
+  <div class="papers papers-fallback home-papers"><div class="mobile-paper-track" role="list" tabindex="0" aria-label="Representative publications"><article class="mobile-paper has-figure" role="listitem" aria-posinset="1" aria-setsize="9"><div class="home-paper-body"><p class="mobile-paper-meta"><span class="mobile-paper-venue" title="IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)">CVPR</span><span class="mobile-paper-year">2026</span></p><h3 class="mobile-paper-title">Trust-calibrated Collaborative Learning for Long-Tailed <span class="paper-ending">Visual Recognition</span></h3><p class="mobile-paper-authors">Hao Zhou, <span class="paper-ending">Tingjin Luo</span></p><p class="home-paper-authors-full"><span>Hao Zhou</span>, <span class="is-me">Tingjin Luo<sup aria-label="corresponding author">#</sup></span></p><p class="home-paper-abstract">Calibrates trust between experts to balance head and tail classes in long-tailed <span class="paper-ending">visual recognition.</span></p><div class="mobile-paper-links"><a href="https://doi.org/10.1109/CVPR54509.2026.03808" target="_blank" rel="noopener noreferrer">Paper</a></div></div><figure class="home-paper-figure"><a class="home-paper-figure-link" href="./images/pub_figs/CVPR2026Trust.png" target="_blank" rel="noopener noreferrer" aria-label="Open figure for Trust-calibrated Collaborative Learning for Long-Tailed Visual Recognition"><img src="./images/pub_figs/CVPR2026Trust.png" alt="Figure for Trust-calibrated Collaborative Learning for Long-Tailed Visual Recognition" loading="lazy" decoding="async"></a></figure></article><article class="mobile-paper has-figure" role="listitem" aria-posinset="2" aria-setsize="9"><div class="home-paper-body"><p class="mobile-paper-meta"><span class="mobile-paper-venue" title="ACM SIGKDD Conference on Knowledge Discovery &amp; Data Mining (KDD)">KDD</span><span class="mobile-paper-year">2026</span></p><h3 class="mobile-paper-title">Deep Partial Label Feature Selection with Cluster-<span class="paper-ending">Guided Disambiguation</span></h3><p class="mobile-paper-authors">Tingjin Luo, Mengyuan Tong, <span class="paper-ending">et al.</span></p><p class="home-paper-authors-full"><span class="is-me">Tingjin Luo</span>, <span>Mengyuan Tong</span>, <span>Qingchang Shu</span>, <span>Yueyin Liu</span>, <span>Hao Zhou</span>, <span>Zheng Wang</span></p><p class="home-paper-abstract">Combines cluster-guided disambiguation and deep feature selection to learn from <span class="paper-ending">partial-label data.</span></p><div class="mobile-paper-links"><a href="https://doi.org/10.1145/3770854.3780163" target="_blank" rel="noopener noreferrer">Paper</a></div></div><figure class="home-paper-figure"><a class="home-paper-figure-link" href="./images/pub_figs/KDD2026DPLFS.png" target="_blank" rel="noopener noreferrer" aria-label="Open figure for Deep Partial Label Feature Selection with Cluster-Guided Disambiguation"><img src="./images/pub_figs/KDD2026DPLFS.png" alt="Figure for Deep Partial Label Feature Selection with Cluster-Guided Disambiguation" loading="lazy" decoding="async"></a></figure></article><article class="mobile-paper has-figure" role="listitem" aria-posinset="3" aria-setsize="9"><div class="home-paper-body"><p class="mobile-paper-meta"><span class="mobile-paper-venue" title="IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)">CVPR</span><span class="mobile-paper-year">2025</span></p><h3 class="mobile-paper-title">Devils in Middle Layers of Large Vision-Language Models: Interpreting, Detecting and Mitigating Object Hallucinations via <span class="paper-ending">Attention Lens</span></h3><p class="mobile-paper-authors">Zhangqi Jiang, Junkai Chen, <span class="paper-ending">et al.</span></p><p class="home-paper-authors-full"><span>Zhangqi Jiang</span>, <span>Junkai Chen</span>, <span>Beier Zhu</span>, <span class="is-me">Tingjin Luo<sup aria-label="corresponding author">#</sup></span>, <span>Yankun Shen</span>, <span>Xu Yang<sup aria-label="corresponding author">#</sup></span></p><p class="home-paper-abstract">Uses middle-layer attention to detect and mitigate object hallucinations in vision-language models <span class="paper-ending">without retraining.</span></p><div class="mobile-paper-links"><a href="http://arxiv.org/abs/2411.16724" target="_blank" rel="noopener noreferrer">arXiv</a></div></div><figure class="home-paper-figure"><a class="home-paper-figure-link" href="./images/pub_figs/CVPR2025thumbnail.png" target="_blank" rel="noopener noreferrer" aria-label="Open figure for Devils in Middle Layers of Large Vision-Language Models: Interpreting, Detecting and Mitigating Object Hallucinations via Attention Lens"><img src="./images/pub_figs/CVPR2025thumbnail.png" alt="Figure for Devils in Middle Layers of Large Vision-Language Models: Interpreting, Detecting and Mitigating Object Hallucinations via Attention Lens" loading="lazy" decoding="async"></a></figure></article><article class="mobile-paper has-figure" role="listitem" aria-posinset="4" aria-setsize="9"><div class="home-paper-body"><p class="mobile-paper-meta"><span class="mobile-paper-venue" title="IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)">CVPR</span><span class="mobile-paper-year">2025</span></p><h3 class="mobile-paper-title">Deep Multi-View Multi-Label Learning with Incomplete Views and <span class="paper-ending">Noisy Labels</span></h3><p class="mobile-paper-authors">Quanjiang Li, Tingjin Luo, <span class="paper-ending">et al.</span></p><p class="home-paper-authors-full"><span>Quanjiang Li</span>, <span class="is-me">Tingjin Luo<sup aria-label="corresponding author">#</sup></span>, <span>Jiahui Liao</span></p><p class="home-paper-abstract">Uses information-bottleneck theory and cycle-consistent estimation to learn from incomplete views and <span class="paper-ending">noisy labels.</span></p><div class="mobile-paper-links"><a href="http://openaccess.thecvf.com/content/CVPR2025/papers/Li_Theory-Inspired_Deep_Multi-View_Multi-Label_Learning_With_Incomplete_Views_and_Noisy_Labels_CVPR_2025_paper.pdf" target="_blank" rel="noopener noreferrer">PDF</a></div></div><figure class="home-paper-figure"><a class="home-paper-figure-link" href="./images/pub_figs/CVPR2025DMMIvNL.png" target="_blank" rel="noopener noreferrer" aria-label="Open figure for Deep Multi-View Multi-Label Learning with Incomplete Views and Noisy Labels"><img src="./images/pub_figs/CVPR2025DMMIvNL.png" alt="Figure for Deep Multi-View Multi-Label Learning with Incomplete Views and Noisy Labels" loading="lazy" decoding="async"></a></figure></article><article class="mobile-paper has-figure" role="listitem" aria-posinset="5" aria-setsize="9"><div class="home-paper-body"><p class="mobile-paper-meta"><span class="mobile-paper-venue" title="IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI)">TPAMI</span><span class="mobile-paper-year">2025</span></p><h3 class="mobile-paper-title">Exploring the Essence of Relationships for Scene Graph Generation via Causal Features <span class="paper-ending">Enhancement Network</span></h3><p class="mobile-paper-authors">Hao Zhou, Tingjin Luo, <span class="paper-ending">et al.</span></p><p class="home-paper-authors-full"><span>Hao Zhou</span>, <span class="is-me">Tingjin Luo<sup aria-label="corresponding author">#</sup></span>, <span>Jun Zhang</span>, <span>Guoli Li</span></p><p class="home-paper-abstract">Uses causal feature enhancement to reduce object bias in relationship prediction for scene <span class="paper-ending">graph generation.</span></p><div class="mobile-paper-links"><a href="https://doi.org/10.1109/TPAMI.2025.3559995" target="_blank" rel="noopener noreferrer">Paper</a></div></div><figure class="home-paper-figure"><a class="home-paper-figure-link" href="./images/pub_figs/TPAMI2025CFEN.png" target="_blank" rel="noopener noreferrer" aria-label="Open figure for Exploring the Essence of Relationships for Scene Graph Generation via Causal Features Enhancement Network"><img src="./images/pub_figs/TPAMI2025CFEN.png" alt="Figure for Exploring the Essence of Relationships for Scene Graph Generation via Causal Features Enhancement Network" loading="lazy" decoding="async"></a></figure></article><article class="mobile-paper has-figure" role="listitem" aria-posinset="6" aria-setsize="9"><div class="home-paper-body"><p class="mobile-paper-meta"><span class="mobile-paper-venue" title="AAAI Conference on Artificial Intelligence (AAAI)">AAAI</span><span class="mobile-paper-year">2024</span></p><h3 class="mobile-paper-title">Deep Incomplete Multi-View Learning Network with Insufficient <span class="paper-ending">Label Information</span></h3><p class="mobile-paper-authors">Zhangqi Jiang, Tingjin Luo, <span class="paper-ending">et al.</span></p><p class="home-paper-authors-full"><span>Zhangqi Jiang</span>, <span class="is-me">Tingjin Luo<sup aria-label="corresponding author">#</sup></span>, <span>Xinyan Liang</span></p><p class="home-paper-abstract">Uses graph networks and semi-supervised learning to learn from incomplete views and <span class="paper-ending">limited labels.</span></p><div class="mobile-paper-links"><a href="https://ojs.aaai.org/index.php/AAAI/article/view/29189" target="_blank" rel="noopener noreferrer">Paper</a><a href="https://github.com/ZhangqiJiang07/code_DIMvLN" target="_blank" rel="noopener noreferrer">Code</a></div></div><figure class="home-paper-figure"><a class="home-paper-figure-link" href="./images/pub_figs/AAAI2024DIMvLN.png" target="_blank" rel="noopener noreferrer" aria-label="Open figure for Deep Incomplete Multi-View Learning Network with Insufficient Label Information"><img src="./images/pub_figs/AAAI2024DIMvLN.png" alt="Figure for Deep Incomplete Multi-View Learning Network with Insufficient Label Information" loading="lazy" decoding="async"></a></figure></article><article class="mobile-paper has-figure" role="listitem" aria-posinset="7" aria-setsize="9"><div class="home-paper-body"><p class="mobile-paper-meta"><span class="mobile-paper-venue" title="ACM International Conference on Multimedia (ACM MM)">ACM MM</span><span class="mobile-paper-year">2024</span></p><h3 class="mobile-paper-title">Imbalanced Multi-instance Multi-label Learning via Coding Ensemble and <span class="paper-ending">Adaptive Thresholds</span></h3><p class="mobile-paper-authors">Xinyue Zhang, Tingjin Luo, <span class="paper-ending">et al.</span></p><p class="home-paper-authors-full"><span>Xinyue Zhang</span>, <span class="is-me">Tingjin Luo<sup aria-label="corresponding author">#</sup></span>, <span>Yueying Liu</span>, <span>Chenping Hou</span></p><p class="home-paper-abstract">Uses coding ensembles and adaptive label thresholds to address imbalance in multi-instance <span class="paper-ending">multi-label learning.</span></p><div class="mobile-paper-links"><a href="https://dl.acm.org/doi/10.1145/3664647.3680911" target="_blank" rel="noopener noreferrer">Paper</a></div></div><figure class="home-paper-figure"><a class="home-paper-figure-link" href="./images/pub_figs/ACMMM2024IMIMLC.png" target="_blank" rel="noopener noreferrer" aria-label="Open figure for Imbalanced Multi-instance Multi-label Learning via Coding Ensemble and Adaptive Thresholds"><img src="./images/pub_figs/ACMMM2024IMIMLC.png" alt="Figure for Imbalanced Multi-instance Multi-label Learning via Coding Ensemble and Adaptive Thresholds" loading="lazy" decoding="async"></a></figure></article><article class="mobile-paper has-figure" role="listitem" aria-posinset="8" aria-setsize="9"><div class="home-paper-body"><p class="mobile-paper-meta"><span class="mobile-paper-venue" title="IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI)">TPAMI</span><span class="mobile-paper-year">2023</span></p><h3 class="mobile-paper-title">Debiased Scene Graph Generation for Dual <span class="paper-ending">Imbalance Learning</span></h3><p class="mobile-paper-authors">Hao Zhou, Jun Zhang, <span class="paper-ending">et al.</span></p><p class="home-paper-authors-full"><span>Hao Zhou</span>, <span>Jun Zhang<sup aria-label="corresponding author">#</sup></span>, <span class="is-me">Tingjin Luo<sup aria-label="corresponding author">#</sup></span>, <span>Yazhou Yang</span>, <span>Jun Lei</span></p><p class="home-paper-abstract">Uses a bias-resistance loss and causal intervention tree to tackle dual imbalance in scene <span class="paper-ending">graph generation.</span></p><div class="mobile-paper-links"><a href="https://ieeexplore.ieee.org/document/9858006" target="_blank" rel="noopener noreferrer">Paper</a><a href="https://github.com/zhouhao0515/unbiasedSGG-DSDI" target="_blank" rel="noopener noreferrer">Code</a></div></div><figure class="home-paper-figure"><a class="home-paper-figure-link" href="./images/pub_figs/TPAMI2023DSDI.png" target="_blank" rel="noopener noreferrer" aria-label="Open figure for Debiased Scene Graph Generation for Dual Imbalance Learning"><img src="./images/pub_figs/TPAMI2023DSDI.png" alt="Figure for Debiased Scene Graph Generation for Dual Imbalance Learning" loading="lazy" decoding="async"></a></figure></article><article class="mobile-paper has-figure" role="listitem" aria-posinset="9" aria-setsize="9"><div class="home-paper-body"><p class="mobile-paper-meta"><span class="mobile-paper-venue" title="ACM SIGKDD Conference on Knowledge Discovery &amp; Data Mining (KDD)">KDD</span><span class="mobile-paper-year">2017</span></p><h3 class="mobile-paper-title">Functional Annotation of Human Protein Coding Isoforms via Non-convex <span class="paper-ending">Multi-Instance Learning</span></h3><p class="mobile-paper-authors">Tingjin Luo, Weizhong Zhang, <span class="paper-ending">et al.</span></p><p class="home-paper-authors-full"><span class="is-me">Tingjin Luo</span>, <span>Weizhong Zhang</span>, <span>Shuang Qiu</span>, <span>Yang Yang</span>, <span>Dongyun Yi</span>, <span>Guangtao Wang</span>, <span>Jieping Ye<sup aria-label="corresponding author">#</sup></span>, <span>Jie Wang<sup aria-label="corresponding author">#</sup></span></p><p class="home-paper-abstract">Uses non-convex multi-instance learning and sparse simplex projection to annotate protein-coding <span class="paper-ending">isoform functions.</span></p><div class="mobile-paper-links"><a href="https://dl.acm.org/doi/10.1145/3097983.3097984" target="_blank" rel="noopener noreferrer">Paper</a><a href="https://github.com/HorizonAILab/Paper_Code" target="_blank" rel="noopener noreferrer">Code</a><a href="https://videolectures.net/videos/kdd2017_luo_human_protein_coding" target="_blank" rel="noopener noreferrer">Video</a></div></div><figure class="home-paper-figure"><a class="home-paper-figure-link" href="./images/pub_figs/ACMKDD2017WLRM.png" target="_blank" rel="noopener noreferrer" aria-label="Open figure for Functional Annotation of Human Protein Coding Isoforms via Non-convex Multi-Instance Learning"><img src="./images/pub_figs/ACMKDD2017WLRM.png" alt="Figure for Functional Annotation of Human Protein Coding Isoforms via Non-convex Multi-Instance Learning" loading="lazy" decoding="async"></a></figure></article></div></div>
 </section>
 
 <!-- STUDENTS -->
@@ -1733,7 +1766,7 @@ document.addEventListener('keydown', function(e){
       "Trust Calibration"
     ],
     "abstract": "Calibrates trust between experts to balance head and tail classes in long-tailed visual recognition.",
-    "links": {},
+    "links": {"paper": "https://doi.org/10.1109/CVPR54509.2026.03808"},
     "accent": "#1d4480",
     "figure": "./images/pub_figs/CVPR2026Trust.png"
   },
@@ -1770,7 +1803,7 @@ document.addEventListener('keydown', function(e){
       "Disambiguation"
     ],
     "abstract": "Combines cluster-guided disambiguation and deep feature selection to learn from partial-label data.",
-    "links": {},
+    "links": {"paper": "https://doi.org/10.1145/3770854.3780163"},
     "accent": "#117a65",
     "figure": "./images/pub_figs/KDD2026DPLFS.png"
   },
@@ -1876,7 +1909,7 @@ document.addEventListener('keydown', function(e){
     ],
     "abstract": "Uses causal feature enhancement to reduce object bias in relationship prediction for scene graph generation.",
     "links": {
-      "ieee": "https://ieeexplore.ieee.org/document/9858006"
+      "ieee": "https://doi.org/10.1109/TPAMI.2025.3559995"
     },
     "accent": "#1f6a86",
     "figure": "./images/pub_figs/TPAMI2025CFEN.png"
@@ -2038,350 +2071,223 @@ document.addEventListener('keydown', function(e){
 ]
 </script>
 <script id="homepage-papers">
-/* One native publication rail across desktop and mobile. */
-(function () {
+(() => {
   'use strict';
-function mountHomepagePapers(papers, host, reduced) {
-  'use strict';
-  if (!host || !host.parentNode || !Array.isArray(papers) || !papers.length) return function () {};
-
-  var alive = true;
-  var frame = 0;
-  var layoutPending = true;
-  var activeIndex = 0;
-  var requestedIndex = null;
-  var settleTimer = 0;
-  var positions = [];
-  var stops = [];
-  var desktop = window.matchMedia ? window.matchMedia('(min-width: 761px)') : null;
-  var removers = [];
-  var observer = null;
-  var hostHidden = host.getAttribute('hidden');
-  var actions = host.parentElement.querySelector('.sec-head .sec-actions');
-  var actionsHidden = actions && actions.getAttribute('hidden');
-  var heading = host.parentElement.querySelector('.sec-head .sec-title');
-  var headingText = heading && heading.textContent;
-
-  function node(tag, className, text) {
-    var element = document.createElement(tag);
-    if (className) element.className = className;
-    if (text !== undefined) element.textContent = text;
-    return element;
-  }
-  function paperText(tag, className, value) {
-    var text = String(value || '');
-    var element = node(tag, className);
-    var ending = text.match(/(\S+\s+\S+)\s*$/);
-    // Long compounds may break at their hyphen, while the ending stays together.
-    if (ending && ending[1].length > 28) {
-      var hyphen = ending[1].indexOf('-');
-      if (hyphen >= 0 && hyphen < ending[1].search(/\s/)) {
-        var split = ending.index + hyphen + 1;
-        ending = {index: split, 1: text.slice(split).trim()};
-      }
-    }
-    // A bounded ending avoids lone-word last lines without a wide nowrap block.
-    if (!ending || ending[1].length > 28) { element.textContent = text; return element; }
-    element.appendChild(document.createTextNode(text.slice(0, ending.index)));
-    element.appendChild(node('span', 'paper-ending', ending[1]));
-    return element;
-  }
-  function listen(target, type, listener, options) {
-    target.addEventListener(type, listener, options);
-    removers.push(function () { target.removeEventListener(type, listener, options); });
-  }
-  function restoreHidden(element, value) {
-    if (!element) return;
-    if (value === null) element.removeAttribute('hidden');
-    else element.setAttribute('hidden', value);
-  }
-  function arrowButton(direction, label) {
-    var button = node('button', 'mobile-paper-' + direction);
-    button.type = 'button';
-    button.setAttribute('aria-label', label);
-    var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    svg.setAttribute('viewBox', '0 0 24 24');
-    svg.setAttribute('width', '16');
-    svg.setAttribute('height', '16');
-    svg.setAttribute('fill', 'none');
-    svg.setAttribute('stroke', 'currentColor');
-    svg.setAttribute('stroke-width', '1.7');
-    svg.setAttribute('stroke-linecap', 'round');
-    svg.setAttribute('stroke-linejoin', 'round');
-    svg.setAttribute('aria-hidden', 'true');
-    var path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-    path.setAttribute('d', direction === 'prev' ? 'M14 6l-6 6 6 6' : 'M10 6l6 6-6 6');
-    svg.appendChild(path);
-    button.appendChild(svg);
-    return button;
-  }
-
-  var wrapper = node('div', 'home-papers mobile-papers');
-  var track = node('div', 'mobile-paper-track');
-  track.tabIndex = 0;
-  track.setAttribute('role', 'list');
-  track.setAttribute('aria-label', 'Representative publications');
-  var cards = [];
-  var linkLabels = {pdf: 'PDF', arxiv: 'arXiv', code: 'Code', video: 'Video', ieee: 'Paper', aaai: 'Paper', acm: 'Paper'};
-
-  papers.forEach(function (paper, index) {
-    var card = node('article', 'mobile-paper');
-    card.setAttribute('data-home-reveal', '');
-    var body = node('div', 'home-paper-body');
-    card.setAttribute('role', 'listitem');
-    card.setAttribute('aria-posinset', String(index + 1));
-    card.setAttribute('aria-setsize', String(papers.length));
-    var meta = node('p', 'mobile-paper-meta');
-    var venue = node('span', 'mobile-paper-venue', String(paper.venue || ''));
-    if (paper.venueFull) venue.title = paper.venueFull;
-    meta.appendChild(venue);
-    if (paper.year) meta.appendChild(node('span', 'mobile-paper-year', String(paper.year)));
-    body.appendChild(meta);
-    var title = paperText('h3', 'mobile-paper-title', paper.title);
-    body.appendChild(title);
-
-    var authors = (paper.authors || []).map(function (author) {
-      return typeof author === 'string' ? author : author.name;
-    }).filter(Boolean);
-    if (authors.length) {
-      body.appendChild(paperText('p', 'mobile-paper-authors', authors.slice(0, 2).join(', ') + (authors.length > 2 ? ', et al.' : '')));
-    }
-
-    var fullAuthors = node('p', 'home-paper-authors-full');
-    (paper.authors || []).forEach(function (author, position) {
-      if (position) fullAuthors.appendChild(document.createTextNode(', '));
-      var person = typeof author === 'string' ? {name: author} : author;
-      var name = node('span', person.me ? 'is-me' : '', person.name || '');
-      fullAuthors.appendChild(name);
-      if (person.corr) {
-        var corresponding = node('sup', '', '#');
-        corresponding.setAttribute('aria-label', 'corresponding author');
-        name.appendChild(corresponding);
-      }
-    });
-    if (fullAuthors.childNodes.length) {
-      body.appendChild(fullAuthors);
-    }
-    if (paper.abstract) {
-      var abstract = paperText('p', 'home-paper-abstract', paper.abstract);
-      body.appendChild(abstract);
-    }
-
-    var links = node('div', 'mobile-paper-links');
-    Object.keys(paper.links || {}).forEach(function (key) {
-      var href = String(paper.links[key] || '').trim();
-      // Only render genuine web links; placeholders do not become fake actions.
-      if (!/^https?:\/\//i.test(href)) return;
-      var link = node('a', '', linkLabels[key] || key);
-      link.href = href;
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
-      links.appendChild(link);
-    });
-    if (links.childNodes.length) body.appendChild(links);
-    card.appendChild(body);
-    var source = String(paper.figure || '').trim();
-    if (/^(?:\.\/)?images\/[^\s]+$/i.test(source) || /^https?:\/\//i.test(source)) {
-      var figure = node('figure', 'home-paper-figure');
-      var open = node('a', 'home-paper-figure-link');
-      open.href = source;
-      open.target = '_blank';
-      open.rel = 'noopener noreferrer';
-      open.setAttribute('aria-label', 'Open figure for ' + paper.title);
-      var image = node('img');
-      image.alt = 'Figure for ' + paper.title;
-      image.loading = 'lazy';
-      image.decoding = 'async';
-      image.addEventListener('error', function () {
-        figure.hidden = true;
-        card.classList.remove('has-figure');
-      });
-      image.src = source;
-      open.appendChild(image); figure.appendChild(open); card.appendChild(figure);
-      card.classList.add('has-figure');
-    }
-    cards.push(card);
-    track.appendChild(card);
-  });
-
-  // Phone slides align the last card left; desktop ends with a populated rail.
-  var tail = node('span', 'mobile-paper-tail');
-  tail.setAttribute('aria-hidden', 'true');
-  tail.style.flex = '0 0 0px';
-  tail.style.width = '0px';
-  track.appendChild(tail);
-  wrapper.appendChild(track);
-
-  var progress = node('div', 'mobile-paper-progress');
-  progress.setAttribute('aria-hidden', 'true');
-  var progressFill = node('span', 'mobile-paper-progress-fill');
-  progress.appendChild(progressFill);
-  wrapper.appendChild(progress);
-
-  var footer = node('div', 'mobile-papers-footer');
-  var controls = node('div', 'mobile-paper-controls');
-  var previous = arrowButton('prev', 'Previous paper');
-  var counter = node('span', 'mobile-paper-count');
-  var next = arrowButton('next', 'Next paper');
-  controls.appendChild(previous);
-  controls.appendChild(counter);
-  controls.appendChild(next);
-  footer.appendChild(controls);
-  wrapper.appendChild(footer);
-
-  host.parentNode.insertBefore(wrapper, host);
-  host.setAttribute('hidden', '');
-  if (actions) actions.setAttribute('hidden', '');
-  if (heading) heading.textContent = 'Selected publications';
-
-  function renderState() {
-    counter.textContent = String(activeIndex + 1).padStart(2, '0') + ' / ' + String(cards.length).padStart(2, '0');
-    counter.setAttribute('aria-label', 'Paper ' + (activeIndex + 1) + ' of ' + cards.length);
-    progressFill.style.transform = 'scaleX(' + ((activeIndex + 1) / cards.length) + ')';
-    previous.disabled = activeIndex === 0;
-    next.disabled = activeIndex === cards.length - 1;
-  }
-  function nearestIndex() {
-    var nearest = activeIndex;
-    var distance = Infinity;
-    stops.forEach(function (stop) {
-      var delta = Math.abs(track.scrollLeft - stop.position);
-      if (delta < distance) { distance = delta; nearest = stop.index; }
-    });
-    return nearest;
-  }
-  function stopFor(index) {
-    for (var i = 0; i < stops.length; i++) {
-      if (stops[i].index >= index) return stops[i];
-    }
-    return stops[stops.length - 1];
-  }
-  function measure() {
-    if (!track.clientWidth) return;
-    var keepIndex = activeIndex;
-    tail.style.flexBasis = '0px';
-    tail.style.width = '0px';
-    var firstLeft = cards[0].getBoundingClientRect().left;
-    positions = cards.map(function (card) { return card.getBoundingClientRect().left - firstLeft; });
-    var maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
-    var wide = desktop && desktop.matches;
-    var targetEnd = positions[positions.length - 1];
-    var missing = wide ? 0 : Math.max(0, Math.ceil(targetEnd - maxScroll));
-    tail.style.flexBasis = missing + 'px';
-    tail.style.width = missing + 'px';
-    stops = [];
-    positions.forEach(function (position, index) {
-      var offset = wide ? Math.min(position, maxScroll) : position;
-      var last = stops[stops.length - 1];
-      if (last && Math.abs(last.position - offset) < .5) last.index = index;
-      else stops.push({position: offset, index: index});
-    });
-    // A resize keeps the current paper and does not replay a slide animation.
-    var keep = stopFor(keepIndex);
-    if (keep) { track.scrollLeft = keep.position; activeIndex = keep.index; }
-    requestedIndex = null;
-  }
-  function queue(needsLayout) {
-    if (!alive) return;
-    layoutPending = layoutPending || !!needsLayout;
-    if (frame) return;
-    frame = window.requestAnimationFrame(function () {
-      frame = 0;
-      if (!alive) return;
-      if (layoutPending) { layoutPending = false; measure(); }
-      activeIndex = nearestIndex();
-      renderState();
-    });
-  }
-  function finishScroll() {
-    requestedIndex = null;
-    queue(false);
-  }
-  function goTo(index) {
-    if (!stops.length) measure();
-    var target = stopFor(Math.max(0, Math.min(cards.length - 1, index)));
-    if (!target) return;
-    requestedIndex = target.index;
-    var behavior = reduced && reduced.matches ? 'auto' : 'smooth';
-    if (typeof track.scrollTo === 'function') track.scrollTo({left: target.position, behavior: behavior});
-    else track.scrollLeft = target.position;
-    queue(false);
-  }
-  function step(direction) {
-    if (!stops.length) measure();
-    var current = requestedIndex === null ? activeIndex : requestedIndex;
-    for (var i = 0; i < stops.length; i++) {
-      if (stops[i].index === current) {
-        var target = stops[Math.max(0, Math.min(stops.length - 1, i + direction))];
-        goTo(target.index);
-        return;
-      }
-    }
-  }
-
-  listen(track, 'scroll', function () {
-    queue(false);
-    window.clearTimeout(settleTimer);
-    settleTimer = window.setTimeout(finishScroll, 160);
-  }, {passive: true});
-  listen(track, 'scrollend', finishScroll);
-  // Native gestures always take priority over an unfinished button animation.
-  listen(track, 'pointerdown', function () { requestedIndex = null; }, {passive: true});
-  listen(track, 'wheel', function () { requestedIndex = null; }, {passive: true});
-  listen(previous, 'click', function () { step(-1); });
-  listen(next, 'click', function () { step(1); });
-  listen(track, 'keydown', function (event) {
-    if (event.target !== track || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
-    if (event.key === 'ArrowLeft') { event.preventDefault(); step(-1); }
-    else if (event.key === 'ArrowRight') { event.preventDefault(); step(1); }
-    else if (event.key === 'Home') { event.preventDefault(); goTo(0); }
-    else if (event.key === 'End') { event.preventDefault(); goTo(cards.length - 1); }
-    else return;
-    event.stopPropagation();
-  });
-  function motionChanged() {
-    if (reduced && reduced.matches && typeof track.scrollTo === 'function') {
-      track.scrollTo({left: track.scrollLeft, behavior: 'auto'});
-      requestedIndex = null;
-    }
-  }
-  if (reduced && reduced.addEventListener) listen(reduced, 'change', motionChanged);
-  else if (reduced && reduced.addListener) {
-    reduced.addListener(motionChanged);
-    removers.push(function () { reduced.removeListener(motionChanged); });
-  }
-  listen(window, 'resize', function () { queue(true); }, {passive: true});
-  if (window.ResizeObserver) {
-    observer = new ResizeObserver(function () { queue(true); });
-    observer.observe(track);
-    observer.observe(cards[0]);
-  }
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (alive) queue(true); });
-  renderState();
-  queue(true);
-
-  return function () {
-    if (!alive) return;
-    alive = false;
-    if (frame) window.cancelAnimationFrame(frame);
-    window.clearTimeout(settleTimer);
-    if (observer) observer.disconnect();
-    removers.reverse().forEach(function (remove) { remove(); });
-    wrapper.remove();
-    restoreHidden(host, hostHidden);
-    restoreHidden(actions, actionsHidden);
-    if (heading) heading.textContent = headingText;
+  const area = document.querySelector('.publications-section');
+  const fallback = area?.querySelector('.papers-fallback');
+  const catalog = document.getElementById('homepage-paper-data');
+  if (!fallback || !catalog || !window.HTMLDialogElement || !window.ResizeObserver) return;
+  const papers = JSON.parse(catalog.textContent);
+  if (!papers.length) return;
+  const make = (tag, cls, text) => {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
   };
-}
+  const icon = (kind, size=17) => {
+    const ns = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(ns,'svg');
+    const path = document.createElementNS(ns,'path');
+    const paths = {
+      left:'M19 12H5m6-6-6 6 6 6', right:'M5 12h14m-6-6 6 6-6 6', close:'M6 6l12 12M6 18 18 6',
+      expand:'M14.5 4H20v5.5M20 4l-6.5 6.5M9.5 20H4v-5.5M4 20l6.5-6.5',
+      external:'M5 19 19 5M7.5 5H19v11.5'
+    };
+    Object.entries({width:size,height:size,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',
+      'stroke-width':size<15?'2':'1.65','stroke-linejoin':'round','stroke-linecap':'round','aria-hidden':'true'})
+      .forEach(([k,v])=>svg.setAttribute(k,v));
+    path.setAttribute('d',paths[kind]); svg.append(path); return svg;
+  };
+  function button(cls, label, fn, symbol) {
+    const el = make('button',cls);
+    el.type='button';
+    if (label) el.setAttribute('aria-label',label);
+    if (symbol) el.append(icon(symbol));
+    el.addEventListener('click',fn);
+    return el;
+  }
+  function venue(paper) {
+    const ref=make('div','sp-ref'), name=make('strong','',paper.venue);
+    name.title=paper.venueFull || paper.venue;
+    ref.append(name,make('time','',paper.year));
+    return ref;
+  }
+  function authors(paper) {
+    const by=make('p','sp-by');
+    paper.authors.forEach((person,i)=>{
+      if (i) by.append(', ');
+      const name=make('span',person.me?'sp-me':'',person.name || person);
+      if (person.corr) {
+        const sup=make('sup','','#'); sup.setAttribute('aria-label','Corresponding author');
+        sup.title='Corresponding author'; name.append(sup);
+      }
+      by.append(name);
+    });
+    return by;
+  }
+  function links(paper) {
+    const row=make('div','sp-links');
+    const labels={pdf:'PDF',code:'Code',video:'Video',arxiv:'arXiv'};
+    for (const [key,url] of Object.entries(paper.links || {})) {
+      if (!/^https?:\/\//.test(url)) continue;
+      const a=make('a','sp-source',labels[key]||'Paper');
+      a.href=url; a.target='_blank'; a.rel='noopener noreferrer';
+      a.setAttribute('aria-label',a.textContent+' · '+paper.title);
+      a.append(icon('external',12)); row.append(a);
+    }
+    return row;
+  }
+  const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
+  const gallery=make('div','sp-gallery'), track=make('div','sp-track');
+  track.tabIndex=0; track.id='selected-works';
+  track.setAttribute('role','list'); track.setAttribute('aria-label','Selected papers');
+  const nav=make('div','sp-nav'), count=make('span','sp-count'), bars=make('div','sp-bars');
+  count.setAttribute('aria-live','polite');count.setAttribute('aria-atomic','true');
+  const pad=n=>String(n).padStart(2,'0');
+  const prev=button('sp-arrow','Previous page',()=>go(page-1),'left');
+  const next=button('sp-arrow','Next page',()=>go(page+1),'right');
+  const header=area.querySelector('.sec-head');
+  nav.setAttribute('role','group');
+  nav.setAttribute('aria-label','Selected publications navigation');
+  prev.setAttribute('aria-controls',track.id);
+  next.setAttribute('aria-controls',track.id);
+  gallery.append(track);
 
-  var dataNode = document.getElementById('homepage-paper-data');
-  var host = document.querySelector('.papers');
-  if (!dataNode || !host || !window.requestAnimationFrame) return;
-  try {
-    var papers = JSON.parse(dataNode.textContent);
-    var reduced = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
-    mountHomepagePapers(papers, host, reduced);
-  } catch (error) { /* Static publication content remains usable. */ }
+  const dialog=make('dialog','sp-view');
+  dialog.setAttribute('aria-labelledby','sp-view-title');
+  const top=make('div','sp-viewbar'), actions=make('div','sp-switch'), body=make('div','sp-viewbody');
+  const position=make('div','sp-count'), reference=make('div');
+  const back=button('sp-arrow','Previous paper',()=>show(opened-1),'left');
+  const forward=button('sp-arrow','Next paper',()=>show(opened+1),'right');
+  const close=button('sp-arrow sp-close','Close',()=>dialog.close(),'close');
+  close.autofocus=true;
+  actions.append(position,back,forward,close); top.append(reference,actions);
+  dialog.append(top,body);
+  let page=0, columns=0, starts=[], opened=0, original=0;
+  const cards=papers.map((p,i)=>{
+    const card=make('article','sp-item');
+    card.setAttribute('role','listitem');
+    const open=()=>{ original=i; show(i); };
+    const pic=button('sp-figure','Enlarge figure · '+p.title,open);
+    const img=make('img'); img.alt=''; img.loading='lazy';img.decoding='async';
+    img.src=p.figure;
+    const cue=make('span','sp-open'); cue.append(icon('expand',15));
+    pic.append(img,cue);
+    const row=make('div','sp-line'); row.append(venue(p), links(p));
+    const title=make('h3','sp-ttl'), read=button('',null,open);
+    read.textContent=p.title;
+    for(const trigger of [pic,read]) trigger.setAttribute('aria-haspopup','dialog');
+    title.append(read);
+    card.append(pic,row,title,authors(p));
+    track.append(card); return card;
+  });
+  const visible = (i,n)=>i>=starts[n] && i<starts[n]+columns;
+  const offset = n=>cards[starts[n]].offsetLeft-cards[0].offsetLeft;
+  function mark(n) {
+    page=n;
+    const start=starts[n], end=Math.min(papers.length,start+columns);
+    const label=columns===1?pad(end):pad(start+1)+'–'+pad(end);
+    count.replaceChildren(make('b','',label),' / '+pad(papers.length));
+    for (const [i,btn] of Array.from(bars.children).entries()) btn.setAttribute('aria-current',String(i===page));
+    prev.disabled=page===0;next.disabled=page===starts.length-1;
+    cards.forEach((c,i)=>{ c.inert=!visible(i,n); });
+  }
+  function go(index,smooth=true) {
+    const target=Math.min(starts.length-1,Math.max(0,index));
+    const animate=smooth&&!motion.matches&&target!==page;
+    const step=target>page?1:-1;
+    mark(target);
+    // Keep the controls and the new row height in sync on narrow screens.
+    track.scrollTo({left:offset(target),behavior:animate&&columns===3?'smooth':'instant'});
+    if (animate && columns<3) {
+      track.animate?.([{opacity:.74,transform:'translateX('+step*4+'px)'},{opacity:1,transform:'none'}],
+        {duration:165,easing:'ease-out'});
+    }
+  }
+  function layout(){
+    const anchor=starts[page] || 0;
+    columns=Math.min(papers.length,Number(getComputedStyle(track).getPropertyValue('--columns'))||1);
+    const host=columns===1?gallery:header;
+    if(nav.parentElement!==host) {
+      if(host===gallery) nav.replaceChildren(count,bars,prev,next);
+      else nav.replaceChildren(count,prev,bars,next);
+      host.append(nav);
+    }
+    starts=[];
+    for(let i=0;i<papers.length;i+=columns) starts.push(Math.min(i,papers.length-columns));
+    bars.replaceChildren();
+    starts.forEach((first,i)=>{
+      const label=columns===1?'Show paper '+(first+1):'Show papers '+(first+1)+' to '+(first+columns);
+      const jump=button('sp-bar',label,()=>go(i));jump.setAttribute('aria-controls',track.id);
+      jump.title=label;
+      bars.append(jump);
+    });
+    cards.forEach((c,i)=>c.classList.toggle('sp-stop',starts.includes(i)));
+    nav.hidden=starts.length<2;
+    go(starts.includes(anchor)?starts.indexOf(anchor):Math.floor(anchor/columns),false);
+  }
+  function show(n) {
+    if (n<0 || n>=papers.length) return;
+    const p=papers[n]; opened=n;
+    reference.replaceChildren(venue(p));
+    position.replaceChildren(make('b','',pad(n+1)), ' / '+pad(papers.length));
+    back.disabled=n===0;forward.disabled=n===papers.length-1;
+    const img=make('img');img.src=p.figure;img.alt='Figure · '+p.title;
+    const zoom=button('sp-zoom','Zoom figure',()=>{
+      const big=zoom.getAttribute('aria-pressed')==='true';
+      zoom.setAttribute('aria-pressed',String(!big));
+      zoom.scrollTo((zoom.scrollWidth-zoom.clientWidth)/2,0);
+    });
+    zoom.setAttribute('aria-pressed','false');zoom.append(img);
+    const h=make('h3','',p.title); h.id='sp-view-title';
+    body.replaceChildren(zoom,h,authors(p),make('p','sp-abstract',p.abstract),links(p));
+    if(!dialog.open)dialog.showModal();
+    dialog.scrollTop=0;
+  }
+  dialog.addEventListener('click',e=>{
+    if(e.target!==dialog)return;
+    const r=dialog.getBoundingClientRect();
+    if(e.clientX<r.left || e.clientX>r.right || e.clientY<r.top || e.clientY>r.bottom) dialog.close();
+  });
+  dialog.addEventListener('close',()=>{
+    if (!visible(opened,page)) go(starts.findIndex((_,i)=>visible(opened,i)),false);
+    if (opened!==original) cards[opened].querySelector('.sp-ttl button').focus({preventScroll:true});
+  });
+  function keyboard(e) {
+    if (e.altKey || e.ctrlKey || e.metaKey || e.defaultPrevented) return;
+    const modal=dialog.open, i=modal?opened:page;
+    const dest={ArrowLeft:i-1,ArrowRight:i+1,Home:0,End:(modal?papers:starts).length-1}[e.key];
+    if (typeof dest!=='number') return;
+    e.preventDefault();e.stopPropagation();
+    if(modal)show(dest); else {
+      if(track.contains(e.target))track.focus({preventScroll:true});
+      go(dest);
+    }
+  }
+  area.addEventListener('keydown',keyboard);
+  let timer=0;
+  function sync(settled=false){
+    clearTimeout(timer);
+    if(!starts.length)return;
+    const distance=i=>Math.abs(track.scrollLeft-offset(i));
+    const near=starts.reduce((best,_,i)=>distance(i)<distance(best)?i:best,0);
+    if (settled || distance(near)<1) {
+      if (near!==page) mark(near);
+    } else timer=setTimeout(()=>sync(true),180);
+  }
+  track.addEventListener('scroll',()=>sync(),{passive:true});
+  fallback.before(gallery,dialog);
+  fallback.hidden=true;
+  layout();
+  let width=track.clientWidth;
+  const resize=new ResizeObserver(()=>{
+    if (width!==track.clientWidth || columns!==Number(getComputedStyle(track).getPropertyValue('--columns'))) {
+      width=track.clientWidth;
+      layout();
+    }
+  });
+  resize.observe(track);
 })();
 </script>
 <script id="mobile-home-enhancements">
