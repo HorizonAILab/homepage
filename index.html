@@ -408,7 +408,11 @@ sup { font-size: .62em; }
   display: grid; grid-template-columns: 5.625rem 4.125rem minmax(0,1fr);
   align-items: start; column-gap: .75rem; padding: .535rem 0;
 }
-.news-list:not(.is-expanded) > .news-row:nth-child(n+6) { display: none; }
+.news-list:not(.is-expanded) > :nth-child(n+6) { display: none; }
+html.news-folding { overflow-anchor: none; }
+.news-list.is-closing .news-archive {
+  display: grid; grid-auto-rows: max-content; align-content: end; overflow: clip;
+}
 .news-dt {
   display: flex; align-items: center; gap: .32rem; white-space: nowrap;
   font: 500 .8125rem/1.42rem ui-rounded, 'Inter', var(--system-sans);
@@ -421,6 +425,7 @@ sup { font-size: .62em; }
 }
 .news-dt span { color: #9babbf; font-weight: 400; }
 .news-body { font-size: .86rem; letter-spacing: -.006em; color: var(--ink2); line-height: 1.64; overflow-wrap: anywhere; text-wrap: pretty; }
+.news-body em { font-style: italic; }
 .news-body strong { font-weight: 600; }
 .news-body a { color: var(--blue2); }
 .news-body a:hover { text-decoration: underline; text-decoration-color: var(--blue-bd); }
@@ -442,7 +447,7 @@ sup { font-size: .62em; }
 .news-toggle svg { width: 14px; height: 14px; }
 .news-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
 @media (prefers-reduced-motion: no-preference) {
-  .news-list.is-expanded > .news-row:nth-child(n+6) { animation: fadeUp .2s var(--ease) both; }
+  .news-list.is-expanded .news-archive > .news-row { animation: fadeUp .2s var(--ease) both; }
   .news-toggle svg { transition: transform .2s var(--ease); }
 }
 
@@ -1473,87 +1478,87 @@ html:has(.sp-view[open]) { overflow: hidden; scrollbar-gutter: stable; }
     <div class="news-row" data-v>
       <time class="news-dt" datetime="2026-11">11 <span>/</span> 2026</time>
       <span class="nbadge">Accepted</span>
-      <span class="news-body">One paper "Label Prompts Graph: Incomplete Multi-view Semi-Supervised Classification with Adaptive Graph Regularization" accepted to <strong>IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI)</strong>. Congratulations to Tingjin Luo and all coauthors.</span>
+      <span class="news-body"><em>Label Prompts Graph: Incomplete Multi-view Semi-Supervised Classification with Adaptive Graph Regularization</em> was accepted by <strong>IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI)</strong>. Congratulations to Tingjin Luo and their coauthors!</span>
     </div>
     <div class="news-row" data-v>
       <time class="news-dt" datetime="2026-10">10 <span>/</span> 2026</time>
       <span class="nbadge">Accepted</span>
-      <span class="news-body">One paper "Theory-Inspired Task-Relevant Representation Learning for Incomplete Multi-View Partial Multi-Label Classification" accepted to <strong>IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI)</strong>. Congratulations to Quanjiang Li, Yang Li and all coauthors.</span>
+      <span class="news-body"><em>Theory-Inspired Task-Relevant Representation Learning for Incomplete Multi-View Partial Multi-Label Classification</em> was accepted by <strong>IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI)</strong>. Congratulations to Quanjiang Li, Yang Li, and their coauthors!</span>
     </div>
     <div class="news-row" data-v>
       <time class="news-dt" datetime="2026-09">09 <span>/</span> 2026</time>
       <span class="nbadge">Accepted</span>
-      <span class="news-body">One paper "融合高阶语义信息的张量多视图半监督分类方法" accepted to <strong>计算机学报</strong>. Congratulations to Xiangyao Li and all coauthors.</span>
+      <span class="news-body"><em>融合高阶语义信息的张量多视图半监督分类方法</em> was accepted by <strong>计算机学报</strong>. Congratulations to Xiangyao Li and their coauthors!</span>
     </div>
     <div class="news-row" data-v>
       <time class="news-dt" datetime="2026-08">08 <span>/</span> 2026</time>
       <span class="nbadge">Accepted</span>
-      <span class="news-body">One paper "不平衡场景下自适应细粒度多示例多标签学习" accepted to <strong>中国科学: 信息科学</strong>. Congratulations to all coauthors.</span>
+      <span class="news-body"><em>不平衡场景下自适应细粒度多示例多标签学习</em> was accepted by <strong>中国科学：信息科学</strong>. Congratulations to all the authors!</span>
     </div>
     <div class="news-row" data-v>
       <time class="news-dt" datetime="2026-06">06 <span>/</span> 2026</time>
       <span class="nbadge">Accepted</span>
-      <span class="news-body">One paper "Dual-granularity Labeling for Multi-instance Multi-label Data with Skewed Annotation" accepted to <strong>IEEE Transactions on Knowledge and Data Engineering (TKDE)</strong>. Congratulations to Xinyue Zhang and all coauthors.</span>
+      <span class="news-body"><em>Dual-granularity Labeling for Multi-instance Multi-label Data with Skewed Annotation</em> was accepted by <strong>IEEE Transactions on Knowledge and Data Engineering (TKDE)</strong>. Congratulations to Xinyue Zhang and their coauthors!</span>
     </div>
     <div class="news-row">
       <time class="news-dt" datetime="2026-05">05 <span>/</span> 2026</time>
       <span class="nbadge">Accepted</span>
-      <span class="news-body">One paper "Imbalanced Multi-Domain Multi-Modal Learning with Expert Collaboration and Dynamic Fusion Mechanism for Fake News Detection" accepted to <strong>ACM Transactions on Information Systems(TOIS)</strong>. Congratulations to Yuchen Zhang and all coauthors.</span>
+      <span class="news-body"><em>Imbalanced Multi-Domain Multi-Modal Learning with Expert Collaboration and Dynamic Fusion Mechanism for Fake News Detection</em> was accepted by <strong>ACM Transactions on Information Systems (TOIS)</strong>. Congratulations to Yuchen Zhang and their coauthors!</span>
     </div>
     <div class="news-row">
       <time class="news-dt" datetime="2026-05">05 <span>/</span> 2026</time>
       <span class="nbadge">Accepted</span>
-      <span class="news-body">One paper "Self-Heterogeneous Knowledge Fusion with Personalized Guidance for Target Fine-grained Classification in Remote Sensing Images" accepted to <strong>IEEE Transactions on Geoscience and Remote Sensing (TGRS)</strong>. Congratulations to Hao Zhou and all coauthors.</span>
+      <span class="news-body"><em>Self-Heterogeneous Knowledge Fusion with Personalized Guidance for Target Fine-grained Classification in Remote Sensing Images</em> was accepted by <strong>IEEE Transactions on Geoscience and Remote Sensing (TGRS)</strong>. Congratulations to Hao Zhou and their coauthors!</span>
     </div>
     <div class="news-row">
       <time class="news-dt" datetime="2026-05">05 <span>/</span> 2026</time>
       <span class="nbadge">Accepted</span>
-      <span class="news-body">Two papers "Label-Guided Representation Learning for Incomplete Multi-View Multi-Label Classification" and "Correcting Visual Blur Induced by Attention Distraction to Reduce Hallucinations: Algorithm and Theory" accepted to <strong>ICML 2026</strong>. Congratulations to Yang Li and all coauthors.</span>
+      <span class="news-body"><em>Label-Guided Representation Learning for Incomplete Multi-View Multi-Label Classification</em> and <em>Correcting Visual Blur Induced by Attention Distraction to Reduce Hallucinations: Algorithm and Theory</em> were accepted by <strong>ICML 2026</strong>. Congratulations to Yang Li and their coauthors!</span>
     </div>
     <div class="news-row">
       <time class="news-dt" datetime="2026-02">02 <span>/</span> 2026</time>
       <span class="nbadge">Accepted</span>
-      <span class="news-body">One paper <em>"Non-convex Transfer Subspace Learning via Embedded Distribution Alignment"</em> accepted by <strong>IEEE Transactions on Image Processing</strong>. Congratulations to Yueyin Liu and all coauthors.</span>
+      <span class="news-body"><em>Non-convex Transfer Subspace Learning via Embedded Distribution Alignment</em> was accepted by <strong>IEEE Transactions on Image Processing</strong>. Congratulations to Yueyin Liu and their coauthors!</span>
     </div>
     <div class="news-row">
       <time class="news-dt" datetime="2026-02">02 <span>/</span> 2026</time>
       <span class="nbadge">Accepted</span>
-      <span class="news-body">One paper <em>"Trust-calibrated Collaborative Learning for Long-Tailed Visual Recognition"</em> accepted by <strong>CVPR 2026</strong>. Congratulations to Hao Zhou and all coauthors.</span>
+      <span class="news-body"><em>Trust-calibrated Collaborative Learning for Long-Tailed Visual Recognition</em> was accepted by <strong>CVPR 2026</strong>. Congratulations to Hao Zhou and their coauthors!</span>
     </div>
     <div class="news-row">
       <time class="news-dt" datetime="2025-11">11 <span>/</span> 2025</time>
       <span class="nbadge">Accepted</span>
-      <span class="news-body">Two papers <em>"Deep Partial Label Feature Selection with Cluster-Guided Disambiguation"</em> and <em>"ESTIM: Efficient and Scalable Tensorial Incomplete Multi-view Semi-supervised Classification"</em> accepted by <strong>ACM SIGKDD 2026</strong>. Congratulations to Mengyuan Tong, Xiangyao Li and all coauthors.</span>
+      <span class="news-body"><em>Deep Partial Label Feature Selection with Cluster-Guided Disambiguation</em> and <em>ESTIM: Efficient and Scalable Tensorial Incomplete Multi-view Semi-supervised Classification</em> were accepted by <strong>ACM SIGKDD 2026</strong>. Congratulations to Mengyuan Tong, Xiangyao Li, and their coauthors!</span>
     </div>
     <div class="news-row">
       <time class="news-dt" datetime="2025-11">11 <span>/</span> 2025</time>
       <span class="nbadge">Accepted</span>
-      <span class="news-body">Two papers <em>"Multi-Label Classification with Incremental and Decremental Features"</em> and <em>"DPRM: A Dual Implicit Process Reward Model for Automatic Labeling and Collaborative Reasoning in Multi-Hop Question Answering"</em> accepted by <strong>AAAI 2026</strong>. Congratulations to Mingdie Jiang, Xinyi Wang and all coauthors.</span>
+      <span class="news-body"><em>Multi-Label Classification with Incremental and Decremental Features</em> and <em>DPRM: A Dual Implicit Process Reward Model for Automatic Labeling and Collaborative Reasoning in Multi-Hop Question Answering</em> were accepted by <strong>AAAI 2026</strong>. Congratulations to Mingdie Jiang, Xinyi Wang, and their coauthors!</span>
     </div>
     <div class="news-row">
       <time class="news-dt" datetime="2025-10">10 <span>/</span> 2025</time>
       <span class="nbadge">Accepted</span>
-      <span class="news-body">One paper <em>"Nonconvex and Adaptive Multi-Label Learning for Highly Incomplete Labels"</em> accepted by <strong>Knowledge-Based Systems</strong>. Congratulations to Quanjiang Li and all coauthors.</span>
+      <span class="news-body"><em>Nonconvex and Adaptive Multi-Label Learning for Highly Incomplete Labels</em> was accepted by <strong>Knowledge-Based Systems</strong>. Congratulations to Quanjiang Li and their coauthors!</span>
     </div>
     <div class="news-row">
       <time class="news-dt" datetime="2025-09">09 <span>/</span> 2025</time>
       <span class="nbadge">Accepted</span>
-      <span class="news-body">Three papers accepted by <strong>NeurIPS 2025</strong>. Congratulations to Quanjiang Li, Zhangqi Jiang and all coauthors.</span>
+      <span class="news-body">Three papers were accepted by <strong>NeurIPS 2025</strong>. Congratulations to Quanjiang Li, Zhangqi Jiang, and their coauthors!</span>
     </div>
     <div class="news-row">
       <time class="news-dt" datetime="2025-08">08 <span>/</span> 2025</time>
       <span class="nbadge">Accepted</span>
-      <span class="news-body">One paper <em>"Noise-Free Prototype Guided Representation Calibration under Label Noise"</em> accepted by <strong>Knowledge-Based Systems</strong>. Congratulations to Huiting Yuan and all coauthors.</span>
+      <span class="news-body"><em>Noise-Free Prototype Guided Representation Calibration under Label Noise</em> was accepted by <strong>Knowledge-Based Systems</strong>. Congratulations to Huiting Yuan and their coauthors!</span>
     </div>
     <div class="news-row">
       <time class="news-dt" datetime="2025-04">04 <span>/</span> 2025</time>
       <span class="nbadge">Accepted</span>
-      <span class="news-body">One paper <em>"Exploring the Essence of Relationships for Scene Graph Generation via Causal Features Enhancement Network"</em> accepted by <strong>IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI)</strong>. Congratulations to Hao Zhou and all coauthors.</span>
+      <span class="news-body"><em>Exploring the Essence of Relationships for Scene Graph Generation via Causal Features Enhancement Network</em> was accepted by <strong>IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI)</strong>. Congratulations to Hao Zhou and their coauthors!</span>
     </div>
     <div class="news-row">
       <time class="news-dt" datetime="2025-02">02 <span>/</span> 2025</time>
       <span class="nbadge">Accepted</span>
-      <span class="news-body">Two papers <em>"Deep Multi-View Multi-Label Learning with Incomplete Views and Noisy Labels"</em> and <em>"Devils in Middle Layers of Large Vision-Language Models: Interpreting, Detecting and Mitigating Object Hallucinations via Attention Lens"</em> accepted by <strong>IEEE / CVF Computer Vision and Pattern Recognition Conference (CVPR) 2025</strong>. Congratulations to Quanjiang Li, Zhangqi Jiang and all coauthors.</span>
+      <span class="news-body"><em>Deep Multi-View Multi-Label Learning with Incomplete Views and Noisy Labels</em> and <em>Devils in Middle Layers of Large Vision-Language Models: Interpreting, Detecting and Mitigating Object Hallucinations via Attention Lens</em> were accepted by <strong>CVPR 2025</strong>. Congratulations to Quanjiang Li, Zhangqi Jiang, and their coauthors!</span>
     </div>
   </div>
   <button type="button" class="news-toggle" id="newsBtn" aria-expanded="false" aria-controls="newsWrap" hidden>
@@ -1766,18 +1771,80 @@ var news = document.getElementById('newsWrap');
 var newsBtn = document.getElementById('newsBtn');
 var olderNews = Array.from(news.children).slice(5);
 if (olderNews.length) {
+  var archive = document.createElement('div');
+  archive.className = 'news-archive';
   olderNews.forEach(function (row, i) {
     row.style.animationDelay = (i * 28) + 'ms';
+    archive.appendChild(row);
   });
+  news.appendChild(archive);
+  var reducedNewsMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   newsBtn.hidden = false;
+
+  function closeNews() {
+    var box = archive.getBoundingClientRect();
+    var pin = news.getBoundingClientRect().top < nav.getBoundingClientRect().bottom;
+    var visible = pin ? Math.min(box.height, Math.max(0, box.bottom)) : box.height;
+    var startY = window.scrollY;
+    var root = document.documentElement;
+    var exits = [];
+    root.classList.add('news-folding');
+    news.classList.add('is-closing');
+
+    // Use an absolute anchor so a shorter document cannot clamp an intermediate scroll.
+    function release() { pin = false; }
+    function setHeight(height) {
+      archive.style.height = height + 'px';
+      if (pin) window.scrollTo({top: startY - (box.height - height), behavior: 'instant'});
+    }
+    function finish() {
+      setHeight(0);
+      news.classList.remove('is-expanded', 'is-closing');
+      archive.style.removeProperty('height');
+      exits.forEach(function (animation) { animation.cancel(); });
+      window.removeEventListener('wheel', release);
+      window.removeEventListener('touchmove', release);
+      root.classList.remove('news-folding');
+    }
+    if (reducedNewsMotion.matches || !archive.animate || !visible) {
+      finish();
+      return;
+    }
+
+    // The part already above the viewport can disappear without scrolling past it.
+    window.addEventListener('wheel', release, {passive: true});
+    window.addEventListener('touchmove', release, {passive: true});
+    setHeight(visible);
+    olderNews.slice().reverse().forEach(function (row, i) {
+      var current = getComputedStyle(row);
+      exits.push(row.animate([
+        {opacity: current.opacity, transform: current.transform},
+        {opacity: 0, transform: 'translateY(-6px)'}
+      ], {duration: 175, delay: Math.min(i * 12, 120), easing: 'ease-in-out', fill: 'both'}));
+    });
+    var start = performance.now();
+    function frame(now) {
+      var t = Math.max(0, (now - start) / 360);
+      if (t >= 1 || reducedNewsMotion.matches) {
+        finish();
+        return;
+      }
+      setHeight(visible * (1 - t * t * (3 - 2 * t)));
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+
   newsBtn.addEventListener('click', function () {
-    var expanded = news.classList.toggle('is-expanded');
-    newsBtn.setAttribute('aria-expanded', String(expanded));
-    newsBtn.querySelector('span').textContent = expanded ? 'Show less' : 'Show more';
-    if (expanded) {
+    if (news.classList.contains('is-closing')) return;
+    var opening = !news.classList.contains('is-expanded');
+    newsBtn.setAttribute('aria-expanded', String(opening));
+    newsBtn.querySelector('span').textContent = opening ? 'Show less' : 'Show more';
+    if (opening) {
+      news.classList.add('is-expanded');
       olderNews[0].scrollIntoView({block: 'nearest', behavior: 'instant'});
-    } else if (news.getBoundingClientRect().top < 0) {
-      newsBtn.scrollIntoView({block: 'end', behavior: 'instant'});
+    } else {
+      closeNews();
     }
   });
 }
