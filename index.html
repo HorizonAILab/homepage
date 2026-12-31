@@ -494,25 +494,59 @@ html.news-folding { overflow-anchor: none; }
 /* ──────────────────────────────────────────────────────
    Students
 ────────────────────────────────────────────────────── */
-.members-section .sec-head { align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+.members-section .sec-head { align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 0; }
 .members-section .sec-title { font: 600 22px/1.4 var(--sans); letter-spacing: -.035em; }
-.member-switch:not([hidden]) {
-  display: inline-flex; align-items: stretch; gap: 2px; padding: 3px;
-  background: #f1f4f8; border-radius: 10px; box-shadow: inset 0 0 0 1px #e7ecf2;
+.member-disclosure {
+  display: flex; align-items: center; gap: 8px; min-height: 36px;
+  border: 0; background: none; font: inherit; letter-spacing: inherit; color: inherit;
 }
+.member-disclosure:enabled { cursor: pointer; }
+.member-disclosure svg { width: 17px; height: 17px; color: #74869a; }
+.member-disclosure:disabled svg { display: none; }
+.member-disclosure:is(:hover,:focus-visible) svg { color: var(--blue2); }
+.member-disclosure[aria-expanded="false"] svg { transform: rotate(-90deg); }
+.member-switch:not([hidden]) {
+  position: relative; display: inline-grid; grid-template-columns: repeat(2, 1fr);
+  gap: 2px; padding: 3px; border-radius: 10px;
+  background: #f1f4f8; box-shadow: inset 0 0 0 1px #e7ecf2;
+}
+.member-switch::before {
+  content: ""; position: absolute; inset: 3px auto 3px 3px; width: calc(50% - 4px);
+  border-radius: 7px; background: #fff; pointer-events: none;
+  box-shadow: 0 1px 3px #1429451a, 0 0 0 1px #14294505;
+}
+.member-switch.is-alumni::before { transform: translateX(calc(100% + 2px)); }
 .member-switch button {
-  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
   min-height: 30px; padding: 4px 12px; cursor: pointer; border: 0; border-radius: 7px;
   font: 500 13px/1.4 var(--sans); color: #58697f; background: transparent;
 }
 .member-switch button span {
   color: #62738a; font: 500 12px/1 ui-rounded, var(--sans); font-variant-numeric: tabular-nums;
 }
-.member-switch button:hover { color: var(--blue2); }
-.member-switch button[aria-pressed="true"] {
-  background: #fff; color: var(--blue2); box-shadow: 0 1px 3px #1429451a, 0 0 0 1px #14294505;
-}
+.member-switch button:is(:hover,[aria-pressed="true"]) { color: var(--blue2); }
 .member-switch button[aria-pressed="true"] span { color: #436a98; }
+.member-body { position: relative; overflow: hidden; overflow: clip; overflow-clip-margin: 5px; }
+.member-panel { padding-top: 18px; }
+.member-panel[aria-hidden="true"] {
+  position: absolute; inset: 0 0 auto; visibility: hidden; opacity: 0; pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .member-switch::before { transition: transform .3s cubic-bezier(.22,.78,.24,1); }
+  .member-switch button, .member-switch button span { transition: color .2s; }
+  .member-disclosure svg { transition: transform .26s var(--ease), color .16s; }
+  .member-body.is-switching .member-panel { transition: opacity .21s ease-out .045s; }
+  .member-body.is-switching .member-panel[aria-hidden="true"] {
+    transition: opacity .15s ease-in, visibility 0s .15s;
+  }
+  .member-body.is-folding .member-panel { transition: opacity .24s ease-out; }
+  .member-body.is-folding .member-panel[aria-hidden="true"] {
+    transition: opacity .26s ease-in .05s, visibility 0s .31s;
+  }
+}
+@media (forced-colors: active) {
+  .member-switch button[aria-pressed="true"] { outline: 1px solid Highlight; }
+}
 .members-section :is(button,a):focus-visible { outline: 2px solid #4876a6; outline-offset: 2px; border-radius: 5px; }
 .member-panel > h3 { color: var(--blue2); margin: 18px 0 8px; font-size: 15px; }
 .members-section:has(.member-switch:not([hidden])) .member-panel > h3 { display: none; }
@@ -556,17 +590,19 @@ html.news-folding { overflow-anchor: none; }
 @media (max-width: 760px) {
   .members-section .sec-title { font-size: 20px; letter-spacing: -.025em; }
   .member-switch button { min-height: 36px; }
+  .member-panel { padding-top: 12px; }
   .icon-btn-svg { width: 31px; height: 31px; }
   .icon-btn-svg svg { width: 15px; height: 15px; }
 }
 @media (max-width: 460px) {
-  .members-section .sec-head { gap: 12px; margin-bottom: 12px; }
+  .members-section .sec-head { gap: 8px; }
   .member-switch { width: 100%; }
-  .member-switch button { flex: 1; }
 }
 @media print {
-  .member-switch:not([hidden]) { display: none; }
-  .members-section .member-panel[hidden], .members-section .member-panel > h3 { display: block !important; }
+  .member-switch:not([hidden]), .member-disclosure svg { display: none; }
+  .member-body { overflow: visible; height: auto !important; }
+  .member-panel[aria-hidden="true"] { position: static; visibility: visible; opacity: 1; }
+  .members-section .member-panel > h3 { display: block !important; }
   .member { break-inside: avoid; }
 }
 .members { list-style: none; }
@@ -1552,13 +1588,18 @@ html:has(.sp-view[open]) { overflow: hidden; scrollbar-gutter: stable; }
 <a id="students" class="anchor"></a>
 <section class="sec members-section" aria-labelledby="membersTitle">
   <div class="sec-head">
-    <h2 class="sec-title" id="membersTitle">Group Members</h2>
+    <h2 class="sec-title" id="membersTitle">
+      <button class="member-disclosure" type="button" aria-expanded="true" aria-controls="memberLists" disabled>
+        Group Members
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 7.5 5 5 5-5"/></svg>
+      </button>
+    </h2>
     <div class="member-switch" role="group" aria-label="Group members" hidden>
       <button type="button" title="在读成员" aria-controls="members-current">Current <span></span></button>
       <button type="button" title="已毕业" aria-controls="members-alumni">Alumni <span></span></button>
     </div>
   </div>
-  <div data-v>
+  <div id="memberLists" class="member-body" data-v>
     <div class="member-panel" id="members-current">
       <h3>Current members</h3>
       <div class="member-columns" aria-hidden="true">
@@ -1961,20 +2002,55 @@ if (olderNews.length) {
 // Keep both rosters available when scripting is disabled.
 const roster = document.querySelector('.members-section');
 if (roster) {
+  const toggle = roster.querySelector('.member-disclosure');
+  const body = roster.querySelector('.member-body');
   const switcher = roster.querySelector('.member-switch');
   const buttons = Array.from(switcher.querySelectorAll('button'));
   const panels = buttons.map(button => document.getElementById(button.getAttribute('aria-controls')));
-  function selectGroup(index) {
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let selected = 0;
+  let expanded = true;
+  let resizing;
+
+  function render() {
+    toggle.setAttribute('aria-expanded', String(expanded));
+    toggle.title = expanded ? '收起成员名单' : '展开成员名单';
+    switcher.classList.toggle('is-alumni', selected === 1);
     buttons.forEach((button, i) => {
-      button.setAttribute('aria-pressed', String(i === index));
-      panels[i].hidden = i !== index;
+      button.setAttribute('aria-pressed', String(i === selected));
+      const hidden = !expanded || i !== selected;
+      panels[i].setAttribute('aria-hidden', String(hidden));
+      panels[i].inert = hidden;
     });
   }
+
+  function change(index, open) {
+    if (index === selected && open === expanded) return;
+    const folding = open !== expanded;
+    // Start at the on-screen height, even when reversing an unfinished transition.
+    const from = body.getBoundingClientRect().height;
+    if (resizing) resizing.cancel();
+    selected = index;
+    expanded = open;
+    body.classList.toggle('is-folding', folding);
+    body.classList.toggle('is-switching', !folding);
+    render();
+    if (reduced.matches || !body.animate) return;
+    const to = body.getBoundingClientRect().height;
+    if (from !== to) {
+      resizing = body.animate({height: [from + 'px', to + 'px']}, {
+        duration: folding ? 350 : 300, easing: 'cubic-bezier(.35,0,.18,1)'
+      });
+    }
+  }
+
   buttons.forEach((button, i) => {
     button.querySelector('span').textContent = panels[i].querySelectorAll('.member').length;
-    button.addEventListener('click', () => selectGroup(i));
+    button.addEventListener('click', () => change(i, true));
   });
-  selectGroup(0);
+  toggle.addEventListener('click', () => change(selected, !expanded));
+  render();
+  toggle.disabled = false;
   switcher.hidden = false;
 }
 })();
