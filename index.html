@@ -427,8 +427,7 @@ sup { font-size: .62em; }
 .nb-p { color: var(--blue2); border-color: var(--blue-bd); background: var(--blue-bg); }
 .nb-t { color: var(--amber); border-color: var(--amber-bd); background: var(--amber-bg); }
 
-.news-extra { display: none; }
-.news-extra.show { display: grid; animation: fadeUp .2s var(--ease) both; }
+.news-list > .news-row:nth-child(n+6) { display: none; }
 @keyframes fadeUp { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:none; } }
 
 .expand-wrap { margin-top: 14px; }
@@ -1048,7 +1047,6 @@ sup { font-size: .62em; }
   .news-bullet { grid-column: 1; grid-row: 1 / 3; color: #a2b3c7; }
   .news-dt { grid-column: 2; font-family: var(--sans); font-size: 11.5px; color: var(--ink3); }
   .news-body { grid-column: 2; font-size: 14px; line-height: 1.6; overflow-wrap: break-word; }
-  .news-row[data-mobile-news-hidden] { display: none; }
   .nbadge { padding: 0; border: 0; background: none; font-family: var(--sans); font-size: 11.5px; letter-spacing: 0; color: var(--ink3); }
   .expand-wrap { margin-top: 4px; }
 
@@ -1461,21 +1459,6 @@ html:has(.sp-view[open]) { overflow: hidden; scrollbar-gutter: stable; }
     <div class="news-row" data-v><span class="news-bullet">•</span><span class="news-dt">09 / 2026</span><span class="news-body"><span class="nbadge nb-a">Accepted</span>One paper "融合高阶语义信息的张量多视图半监督分类方法" accepted to <strong>计算机学报</strong>. Congratulations to Xiangyao Li and all coauthors.</span></div>
     <div class="news-row" data-v><span class="news-bullet">•</span><span class="news-dt">08 / 2026</span><span class="news-body"><span class="nbadge nb-a">Accepted</span>One paper "不平衡场景下自适应细粒度多示例多标签学习" accepted to <strong>中国科学: 信息科学</strong>. Congratulations to all coauthors.</span></div>
     <div class="news-row" data-v><span class="news-bullet">•</span><span class="news-dt">06 / 2026</span><span class="news-body"><span class="nbadge nb-a">Accepted</span>One paper "Dual-granularity Labeling for Multi-instance Multi-label Data with Skewed Annotation" accepted to <strong>IEEE Transactions on Knowledge and Data Engineering (TKDE)</strong>. Congratulations to Xinyue Zhang and all coauthors.</span></div>
-    <div class="news-row" data-v><span class="news-bullet">•</span><span class="news-dt">05 / 2026</span><span class="news-body"><span class="nbadge nb-a">Accepted</span>One paper "Imbalanced Multi-Domain Multi-Modal Learning with Expert Collaboration and Dynamic Fusion Mechanism for Fake News Detection" accepted to <strong>ACM Transactions on Information Systems(TOIS)</strong>. Congratulations to Yuchen Zhang and all coauthors.</span></div>
-    <div class="news-row" data-v><span class="news-bullet">•</span><span class="news-dt">05 / 2026</span><span class="news-body"><span class="nbadge nb-a">Accepted</span>One paper "Self-Heterogeneous Knowledge Fusion with Personalized Guidance for Target Fine-grained Classification in Remote Sensing Images" accepted to <strong>IEEE Transactions on Geoscience and Remote Sensing (TGRS)</strong>. Congratulations to Hao Zhou and all coauthors.</span></div>
-    <div class="news-row" news-extra><span class="news-bullet">•</span><span class="news-dt">05 / 2026</span><span class="news-body"><span class="nbadge nb-a">Accepted</span>Two papers "Label-Guided Representation Learning for Incomplete Multi-View Multi-Label Classification" and "Correcting Visual Blur Induced by Attention Distraction to Reduce Hallucinations: Algorithm and Theory" accepted to <strong>ICML 2026</strong>. Congratulations to Yang Li and all coauthors.</span></div>
-    <div class="news-row news-extra" data-v><span class="news-bullet">•</span><span class="news-dt">02 / 2026</span><span class="news-body"><span class="nbadge nb-a">Accepted</span>One paper <em>"Non-convex Transfer Subspace Learning via Embedded Distribution Alignment"</em> accepted by <strong>IEEE Transactions on Image Processing</strong>. Congratulations to Yueyin Liu and all coauthors.</span></div>
-    <div class="news-row news-extra" data-v><span class="news-bullet">•</span><span class="news-dt">02 / 2026</span><span class="news-body"><span class="nbadge nb-a">Accepted</span>One paper <em>"Trust-calibrated Collaborative Learning for Long-Tailed Visual Recognition"</em> accepted by <strong>CVPR 2026</strong>. Congratulations to Hao Zhou and all coauthors.</span></div>
-    <div class="news-row news-extra" data-v><span class="news-bullet">•</span><span class="news-dt">11 / 2025</span><span class="news-body"><span class="nbadge nb-a">Accepted</span>Two papers <em>"Deep Partial Label Feature Selection with Cluster-Guided Disambiguation"</em> and <em>"ESTIM: Efficient and Scalable Tensorial Incomplete Multi-view Semi-supervised Classification"</em> accepted by <strong>ACM SIGKDD 2026</strong>. Congratulations to Mengyuan Tong, Xiangyao Li and all coauthors.</span></div>
-    <div class="news-row news-extra" data-v><span class="news-bullet">•</span><span class="news-dt">11 / 2025</span><span class="news-body"><span class="nbadge nb-a">Accepted</span>Two papers <em>"Multi-Label Classification with Incremental and Decremental Features"</em> and <em>"DPRM: A Dual Implicit Process Reward Model for Automatic Labeling and Collaborative Reasoning in Multi-Hop Question Answering"</em> accepted by <strong>AAAI 2026</strong>. Congratulations to Mingdie Jiang, Xinyi Wang and all coauthors.</span></div>
-    <div class="news-row news-extra" data-v><span class="news-bullet">•</span><span class="news-dt">10 / 2025</span><span class="news-body"><span class="nbadge nb-a">Accepted</span>One paper <em>"Nonconvex and Adaptive Multi-Label Learning for Highly Incomplete Labels"</em> accepted by <strong>Knowledge-Based Systems</strong>. Congratulations to Quanjiang Li and all coauthors.</span></div>
-    <div class="news-row news-extra" data-v><span class="news-bullet">•</span><span class="news-dt">09 / 2025</span><span class="news-body"><span class="nbadge nb-a">Accepted</span>Three papers accepted by <strong>NeurIPS 2025</strong>. Congratulations to Quanjiang Li, Zhangqi Jiang and all coauthors.</span></div>
-    <div class="news-row news-extra" data-v><span class="news-bullet">•</span><span class="news-dt">08 / 2025</span><span class="news-body"><span class="nbadge nb-a">Accepted</span>One paper <em>"Noise-Free Prototype Guided Representation Calibration under Label Noise"</em> accepted by <strong>Knowledge-Based Systems</strong>. Congratulations to Huiting Yuan and all coauthors.</span></div>
-    <div class="news-row news-extra" data-v><span class="news-bullet">•</span><span class="news-dt">04 / 2025</span><span class="news-body"><span class="nbadge nb-a">Accepted</span>One paper <em>"Exploring the Essence of Relationships for Scene Graph Generation via Causal Features Enhancement Network"</em> accepted by <strong>IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI)</strong>. Congratulations to Hao Zhou and all coauthors.</span></div>
-    <div class="news-row news-extra" data-v><span class="news-bullet">•</span><span class="news-dt">02 / 2025</span><span class="news-body"><span class="nbadge nb-a">Accepted</span>Two papers <em>"Deep Multi-View Multi-Label Learning with Incomplete Views and Noisy Labels"</em> and <em>"Devils in Middle Layers of Large Vision-Language Models: Interpreting, Detecting and Mitigating Object Hallucinations via Attention Lens"</em> accepted by <strong>IEEE / CVF Computer Vision and Pattern Recognition Conference (CVPR) 2025</strong>. Congratulations to Quanjiang Li, Zhangqi Jiang and all coauthors.</span></div>
-  </div>
-  <div class="expand-wrap">
-    <button class="pill" id="newsBtn">Show more <span class="chv"></span></button>
   </div>
 </div>
 
@@ -1678,19 +1661,6 @@ if ('IntersectionObserver' in window) {
 } else {
   document.querySelectorAll('[data-v]').forEach(function(el){ el.classList.add('vis'); });
 }
-
-var newsBtn = document.getElementById('newsBtn');
-var newsX   = document.querySelectorAll('.news-extra');
-var newsOpen = false;
-newsBtn.addEventListener('click', function(){
-  newsOpen = !newsOpen;
-  newsBtn.classList.toggle('open', newsOpen);
-  newsBtn.childNodes.forEach(function(n){ if (n.nodeType === 3) n.textContent = newsOpen ? 'Show less ' : 'Show more '; });
-  newsX.forEach(function(el, i){
-    if (newsOpen){ el.classList.add('show'); el.style.animationDelay = (i * 28) + 'ms'; }
-    else { el.classList.remove('show'); el.style.animationDelay = '0ms'; }
-  });
-});
 
 var stBtn  = document.getElementById('stBtn');
 var stFade = document.getElementById('stFade');
@@ -2457,28 +2427,6 @@ function compactMobileContent() {
     move(resources, resourceSection.body);
   }
 
-  var news = document.getElementById('newsWrap');
-  var newsButton = document.getElementById('newsBtn');
-  if (news && newsButton) {
-    var additionalNews = Array.from(news.querySelectorAll('.news-row:not(.news-extra)')).slice(3);
-    function syncNews() {
-      additionalNews.forEach(function (row) {
-        if (newsButton.classList.contains('open')) row.removeAttribute('data-mobile-news-hidden');
-        else row.setAttribute('data-mobile-news-hidden', '');
-      });
-    }
-    additionalNews.forEach(function (row) {
-      var saved = row.getAttribute('data-mobile-news-hidden');
-      undo.push(function () {
-        if (saved === null) row.removeAttribute('data-mobile-news-hidden');
-        else row.setAttribute('data-mobile-news-hidden', saved);
-      });
-    });
-    newsButton.addEventListener('click', syncNews);
-    undo.push(function () { newsButton.removeEventListener('click', syncNews); });
-    syncNews();
-  }
-
   document.querySelectorAll('.svc-card.wide').forEach(function (card) {
     var heading = card.querySelector('.svc-card-title');
     if (!heading) return;
@@ -2607,14 +2555,13 @@ function compactMobileContent() {
         });
       });
     }
-    ['newsBtn', 'stBtn'].forEach(function (id) {
-      var control = document.getElementById(id);
-      if (!control) return;
+    var control = document.getElementById('stBtn');
+    if (control) {
       function syncExpanded() { control.setAttribute('aria-expanded', String(control.classList.contains('open'))); }
       remember(control, 'aria-expanded');
       syncExpanded();
       on(control, 'click', syncExpanded);
-    });
+    }
 
     restore.push(compactMobileContent());
     cssVariable(hero, '--mobile-photo-y');
