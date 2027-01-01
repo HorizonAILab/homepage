@@ -738,29 +738,6 @@ html.news-folding { overflow-anchor: none; }
 }
 .join-card :is(a, button):focus-visible { outline: 2px solid #4078b8; outline-offset: 3px; }
 .j-hero { position: relative; padding: 21px var(--j-pad) 0; }
-.j-field {
-  position: absolute; z-index: -1; pointer-events: none; right: 0; top: 0;
-  width: 35%; height: 147px; overflow: hidden;
-}
-.j-field svg { display: block; width: 100%; height: 100%; }
-/* A slow change in slope carries the crest across the staggered contours. */
-@media screen and (prefers-reduced-motion: no-preference) {
-  .j-field svg > g {
-    transform-origin: center;
-    animation: j-swell 12s ease-in-out infinite alternate;
-  }
-  .j-current { animation: j-drift 12s ease-in-out -6s infinite alternate; }
-  .j-current:first-child { animation-delay: -7.4s; }
-  .j-current:last-child { animation-delay: -4.6s; }
-}
-@keyframes j-swell {
-  from { transform: skewY(-.9deg); }
-  to { transform: skewY(.9deg); }
-}
-@keyframes j-drift {
-  from { transform: translateX(-11px); }
-  to { transform: translateX(11px); }
-}
 .join-card-title { display: flex; align-items: center; gap: 11px; font: 620 22px/1.35 var(--sans); letter-spacing: -.035em; }
 .join-card-title .live { margin-left: 2px; width: 7px; height: 7px; }
 .j-intro { max-width: 73%; margin-top: 9px; color: #40536c; font-size: 14px; line-height: 1.62; text-wrap: pretty; }
@@ -823,7 +800,6 @@ html.news-folding { overflow-anchor: none; }
   .j-topic h3 .j-cn { flex-basis: 100%; padding-left: 29px; border: 0; }
   .j-topic + .j-topic::before { display: none; }
   .j-intro { max-width: 82%; }
-  .j-field { opacity: .62; width: 31%; }
   .j-apply { gap: 20px; }
 }
 @media (max-width: 760px) {
@@ -833,7 +809,6 @@ html.news-folding { overflow-anchor: none; }
   .join-card-title { font-size: 19px; gap: 9px; }
   .join-card h2 .j-cn { font-size: 12px; }
   .j-intro { font-size: 13.5px; line-height: 1.62; max-width: none; margin-top: 10px; }
-  .j-field { width: 45%; height: 83px; opacity: .32; }
   .j-points { margin-block: 19px; }
   .j-topic { display: block; }
   .j-topic h3 { margin-bottom: 7px; font-size: 14px; }
@@ -862,7 +837,7 @@ html.news-folding { overflow-anchor: none; }
 }
 @media (prefers-reduced-motion: reduce) { .join-card * { transition: none !important; } }
 @media print {
-  .join-card .j-more, .j-field { display: none !important; }
+  .join-card .j-more { display: none !important; }
   .join-card .j-more + .j-points { display: grid !important; }
 }
 
@@ -1452,36 +1427,6 @@ html:has(.sp-view[open]) { overflow: hidden; scrollbar-gutter: stable; }
 <section class="join-section" aria-labelledby="joinTitle">
   <div class="join-card" data-v>
     <div class="j-hero">
-      <div class="j-field" aria-hidden="true">
-        <svg viewBox="0 0 400 150" preserveAspectRatio="none" fill="none">
-          <defs>
-            <linearGradient id="join-wave-ink" gradientUnits="userSpaceOnUse" x1="0" x2="400" y1="0" y2="0">
-              <stop offset="12%" stop-color="#8daac7" stop-opacity="0"/>
-              <stop offset="36%" stop-color="#83a6ca" stop-opacity=".12"/>
-              <stop offset="72%" stop-color="#6996c6" stop-opacity=".31"/>
-              <stop offset="100%" stop-color="#88aad0" stop-opacity=".21"/>
-            </linearGradient>
-          </defs>
-          <g stroke="url(#join-wave-ink)" stroke-width=".85">
-            <g class="j-current">
-              <path d="M-24 74 C22 80 45 94 94 94 C192 94 254 34 372 34 Q403 34 424 38" opacity=".85"/>
-              <path d="M-24 79 C25 84 56 97 104 97 C202 97 265 39 382 39 Q405 39 424 42" opacity=".68"/>
-            </g>
-            <g class="j-current">
-              <path d="M-24 84 C32 89 64 100 114 100 C214 100 274 44 392 44 Q410 44 424 46
-                       L424 56 Q410 56 400 56 C304 56 240 107 139 107 C89 107 48 98 -24 94Z"
-                    fill="url(#join-wave-ink)" fill-opacity=".16" stroke="none"/>
-              <path d="M-24 84 C32 89 64 100 114 100 C214 100 274 44 392 44 Q410 44 424 46" opacity=".52"/>
-              <path d="M-24 89 C40 94 75 103 126 103 C226 103 289 50 397 50 Q412 50 424 51"/>
-              <path d="M-24 94 C48 98 89 107 139 107 C240 107 304 56 400 56 Q410 56 424 56" opacity=".65"/>
-            </g>
-            <g class="j-current">
-              <path d="M-24 99 C59 103 101 111 151 111 C252 111 319 63 405 61 Q414 60.8 424 61" opacity=".72"/>
-              <path d="M-24 105 C71 107 115 115 164 115 C266 115 333 71 408 66 Q417 65.4 424 65" opacity=".48"/>
-            </g>
-          </g>
-        </svg>
-      </div>
       <h2 class="join-card-title" id="joinTitle"><span class="live" aria-hidden="true"></span><span class="j-en">Join the Group</span><span class="j-cn" lang="zh-CN">招生信息</span></h2>
       <p class="j-intro j-en" lang="en">The group is recruiting <strong>postdoctoral researchers</strong> and <strong>research assistants</strong>. Prospective <strong>PhD and master’s students</strong> can apply for full-time research positions. <strong>Undergraduates</strong> can join us as research interns.</p>
       <p class="j-intro j-cn" lang="zh-CN">课题组招收博士后和科研助理，拟攻读硕士或博士学位的同学可申请全职科研岗位，本科生可申请科研实习。</p>
