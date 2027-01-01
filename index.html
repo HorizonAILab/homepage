@@ -136,11 +136,14 @@ sup { font-size: .62em; }
 }
 .plink:is(:hover,:focus-visible) {
   color: var(--blue2); background-color: var(--blue-bg);
-  box-shadow: 0 0 0 3px var(--blue-bg);
+  box-shadow: 0 0 0 5px var(--blue-bg);
 }
+.plink:focus-visible { outline: 2px solid #4876a6; outline-offset: 5px; }
 .plink-main {
   display: flex; flex-direction: column; min-width: 0; white-space: nowrap; pointer-events: none;
-  line-height: 1.2; transform: translateY(.39rem); /* Half the subtitle line */
+  /* Balance the extra gap around the center without increasing the row height. */
+  row-gap: 4px; margin-block: -2px; line-height: 1.2;
+  transform: translateY(calc(.39rem + 2px + var(--neighbor-shift, 0px)));
   transition: transform .2s var(--ease-out);
 }
 .plink-sub {
@@ -152,7 +155,12 @@ sup { font-size: .62em; }
 .plink:is(:hover,:focus-visible) .profile-icon { transform: translateX(4px); }
 .profile-icon {
   display: block; width: 26px; height: 18px; flex-shrink: 0;
-  fill: currentColor;
+  fill: currentColor; transform: translateY(var(--neighbor-shift, 0px));
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* Move only the contents of nearby links, leaving every hit area in place. */
+  .plink:has(~ .plink:is(:hover,:focus-visible)) { --neighbor-shift: -4px; }
+  .plink:is(:hover,:focus-visible) ~ .plink { --neighbor-shift: 4px; }
 }
 
 /* Keep the slate silhouettes at rest. Ink changes are local to the mark. */
