@@ -741,8 +741,6 @@ html.news-folding { overflow-anchor: none; }
 .j-field {
   position: absolute; z-index: -1; pointer-events: none; right: 0; top: 0;
   width: 35%; height: 147px; overflow: hidden;
-  mask-image: linear-gradient(90deg, transparent 2%, #000 43%, #000 87%, #000b), linear-gradient(0deg, transparent 1%, #000 30%);
-  mask-composite: intersect;
 }
 .j-field svg { display: block; width: 100%; height: 100%; }
 .join-card-title { display: flex; align-items: center; gap: 11px; font: 620 22px/1.35 var(--sans); letter-spacing: -.035em; }
@@ -1427,7 +1425,34 @@ html:has(.sp-view[open]) { overflow: hidden; scrollbar-gutter: stable; }
 <section class="join-section" aria-labelledby="joinTitle">
   <div class="join-card" data-v>
     <div class="j-hero">
-      <div class="j-field" aria-hidden="true"><svg viewBox="0 0 400 150" preserveAspectRatio="none" fill="none"><path d="M0 90C70 65 124 109 202 109 284 109 319 39 409 50M0 94.6C69.2 68 124.2 113.8 202 113.8 284 113.8 323.6 44.2 409 54.4M0 99.2C68.4 71 124.4 118.6 202 118.6 284 118.6 328.2 49.4 409 58.8M0 103.8C67.6 74 124.6 123.4 202 123.4 284 123.4 332.8 54.6 409 63.2M0 108.4C66.8 77 124.8 128.2 202 128.2 284 128.2 337.4 59.8 409 67.6M0 113C66 80 125 133 202 133 284 133 342 65 409 72" stroke="#80a5d4" stroke-width="0.8" stroke-opacity="0.21"/><path d="M0 79C37 79 43 91 80 91 138 91 163 25 222 25 287 25 321 101 410 81M0 82.4C37.5 82.5 43.9 94.5 81.2 94.5 139.9 94.5 166.1 29.6 225.4 29.6 289.3 29.6 323.6 102.7 410 83.5M0 85.7C38.1 85.9 44.8 97.9 82.4 97.9 141.8 97.9 169.2 34.3 228.7 34.3 291.5 34.3 326.3 104.5 410 86.1M0 89.1C38.6 89.4 45.7 101.4 83.5 101.4 143.7 101.4 172.3 38.9 232.1 38.9 293.8 38.9 328.9 106.2 410 88.6M0 92.5C39.2 92.8 46.6 104.8 84.7 104.8 145.6 104.8 175.4 43.5 235.5 43.5 296.1 43.5 331.5 107.9 410 91.2M0 95.8C39.7 96.3 47.5 108.3 85.9 108.3 147.5 108.3 178.5 48.2 238.8 48.2 298.4 48.2 334.2 109.6 410 93.7M0 99.2C40.3 99.7 48.5 111.7 87.1 111.7 149.5 111.7 181.5 52.8 242.2 52.8 300.6 52.8 336.8 111.4 410 96.3M0 102.5C40.8 103.2 49.4 115.2 88.3 115.2 151.4 115.2 184.6 57.5 245.5 57.5 302.9 57.5 339.5 113.1 410 98.8M0 105.9C41.4 106.6 50.3 118.6 89.5 118.6 153.3 118.6 187.7 62.1 248.9 62.1 305.2 62.1 342.1 114.8 410 101.4M0 109.3C41.9 110.1 51.2 122.1 90.6 122.1 155.2 122.1 190.8 66.7 252.3 66.7 307.5 66.7 344.7 116.5 410 103.9M0 112.6C42.5 113.5 52.1 125.5 91.8 125.5 157.1 125.5 193.9 71.4 255.6 71.4 309.7 71.4 347.4 118.3 410 106.5M0 116C43 117 53 129 93 129 159 129 197 76 259 76 312 76 350 120 410 109" stroke="#568ac9" stroke-width="0.87" stroke-opacity="0.35"/></svg></div>
+      <div class="j-field" aria-hidden="true">
+        <svg viewBox="0 0 400 150" preserveAspectRatio="none" fill="none">
+          <defs>
+            <linearGradient id="join-wave-ink" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="400" y2="0">
+              <stop offset="0%" stop-color="#568ac9" stop-opacity="0"/>
+              <stop offset="13.5%" stop-color="#568ac9" stop-opacity="0.008"/>
+              <stop offset="26%" stop-color="#739ecb" stop-opacity="0.085"/>
+              <stop offset="45%" stop-color="#729ed0" stop-opacity="0.275"/>
+              <stop offset="64%" stop-color="#598ac1" stop-opacity="0.34"/>
+              <stop offset="77%" stop-color="#6897ce" stop-opacity="0.295"/>
+              <stop offset="90%" stop-color="#78a1d3" stop-opacity="0.13"/>
+              <stop offset="100%" stop-color="#799dd0" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <g stroke="url(#join-wave-ink)" stroke-width="0.88" stroke-linecap="round">
+            <path d="M-5 70C66 79 98 121 199 59 279.8 9.4 311 30 420 84" opacity="0.77"/>
+            <path d="M-5 73.22C66.44 81.22 103.33 124.89 205 62.44 286.33 12.49 317 36.56 420 85.67" opacity="0.85"/>
+            <path d="M-5 76.44C66.89 83.44 108.67 128.78 211 65.89 292.87 15.58 323 43.11 420 87.33" opacity="0.92"/>
+            <path d="M-5 79.67C67.33 85.67 114 132.67 217 69.33 299.4 18.67 329 49.67 420 89" opacity="0.97"/>
+            <path d="M-5 82.89C67.78 87.89 119.33 136.56 223 72.78 305.93 21.76 335 56.22 420 90.67" opacity="1"/>
+            <path d="M-5 86.11C68.22 90.11 124.67 140.44 229 76.22 312.47 24.84 341 62.78 420 92.33" opacity="1"/>
+            <path d="M-5 89.33C68.67 92.33 130 144.33 235 79.67 319 27.93 347 69.33 420 94" opacity="0.97"/>
+            <path d="M-5 92.56C69.11 94.56 135.33 148.22 241 83.11 325.53 31.02 353 75.89 420 95.67" opacity="0.92"/>
+            <path d="M-5 95.78C69.56 96.78 140.67 152.11 247 86.56 332.07 34.11 359 82.44 420 97.33" opacity="0.85"/>
+            <path d="M-5 99C70 99 146 156 253 90 338.6 37.2 365 89 420 99" opacity="0.77"/>
+          </g>
+        </svg>
+      </div>
       <h2 class="join-card-title" id="joinTitle"><span class="live" aria-hidden="true"></span><span class="j-en">Join the Group</span><span class="j-cn" lang="zh-CN">招生信息</span></h2>
       <p class="j-intro j-en" lang="en">The group is recruiting <strong>postdoctoral researchers</strong> and <strong>research assistants</strong>. Prospective <strong>PhD and master’s students</strong> can apply for full-time research positions. <strong>Undergraduates</strong> can join us as research interns.</p>
       <p class="j-intro j-cn" lang="zh-CN">课题组招收博士后和科研助理，拟攻读硕士或博士学位的同学可申请全职科研岗位，本科生可申请科研实习。</p>
