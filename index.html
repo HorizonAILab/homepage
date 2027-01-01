@@ -127,30 +127,36 @@ sup { font-size: .62em; }
 .photo:hover img { transform: scale(1.03); }
 
 .profile-links { display: flex; flex-direction: column; gap: 1px; }
+/* Reserve both lines inside the same hit area so hovering never reflows the hero. */
 .plink {
   display: flex; align-items: center; gap: 9px;
-  padding: 6px 8px 6px 6px; border-radius: 7px;
+  min-height: 30px; padding: 0 8px 0 6px; border-radius: 7px;
   font-size: .84rem; color: var(--ink2);
-  overflow: hidden;
-  transition: color .18s var(--ease), background .18s var(--ease), transform .2s var(--ease-out);
+  transition: color .18s var(--ease), background-color .18s var(--ease), box-shadow .18s var(--ease);
 }
-.plink:hover { color: var(--blue2); background: var(--blue-bg); transform: translateX(4px); }
-.plink-main { display: flex; flex-direction: column; min-width: 0; }
-.plink-name { line-height: 1.2; white-space: nowrap; }
+.plink:is(:hover,:focus-visible) {
+  color: var(--blue2); background-color: var(--blue-bg);
+  box-shadow: 0 0 0 3px var(--blue-bg);
+}
+.plink-main {
+  display: flex; flex-direction: column; min-width: 0; white-space: nowrap; pointer-events: none;
+  line-height: 1.2; transform: translateY(.39rem); /* Half the subtitle line */
+  transition: transform .2s var(--ease-out);
+}
 .plink-sub {
   font-size: .65rem; color: var(--blue3); font-weight: 400;
-  max-height: 0; overflow: hidden; opacity: 0;
-  transition: max-height .2s var(--ease), opacity .2s var(--ease);
-  white-space: nowrap;
+  opacity: 0; transition: opacity .16s var(--ease);
 }
-.plink:hover .plink-sub { max-height: 20px; opacity: 1; }
+.plink:is(:hover,:focus-visible) .plink-main { transform: translateX(4px); }
+.plink:is(:hover,:focus-visible) .plink-sub { opacity: 1; }
+.plink:is(:hover,:focus-visible) .profile-icon { transform: translateX(4px); }
 .profile-icon {
   display: block; width: 26px; height: 18px; flex-shrink: 0;
   fill: currentColor;
 }
 
 /* Keep the slate silhouettes at rest. Ink changes are local to the mark. */
-.profile-icon { color: var(--ink2); transition: color .18s ease; }
+.profile-icon { color: var(--ink2); transition: color .18s ease, transform .2s var(--ease-out); }
 .profile-icon .opposite, .profile-icon .cap, .profile-icon .lens { transition: fill .18s ease; }
 .profile-icon .cap, .profile-icon .lens { fill: #fff; fill-opacity: .22; transition: fill .18s ease, fill-opacity .18s ease; }
 .plink:is(:hover,:focus-visible) .scholar-mark { color: #356ac3; }
@@ -164,7 +170,8 @@ sup { font-size: .62em; }
 .plink:is(:hover,:focus-visible) .gh-mark { color: #181717; }
 .plink:is(:hover,:focus-visible) .orcid-mark { color: #a6ce39; }
 @media (prefers-reduced-motion: reduce) {
-  .profile-icon, .plink .profile-icon > * { transition: none; }
+  .plink, .plink-main, .plink-sub, .profile-icon, .plink .profile-icon > * { transition: none; }
+  .plink:is(:hover,:focus-visible) :is(.plink-main,.profile-icon) { transform: none; }
 }
 
 .hero-right {
