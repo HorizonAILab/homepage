@@ -792,6 +792,24 @@ html.news-folding { overflow-anchor: none; }
   .join-card :is(.j-hero, .j-topic, .j-apply, .j-more):is(:hover, :focus-within) .j-cn { color: #506985; }
   .join-card .j-hero:hover strong { color: #1d4775; }
 }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  /* Move only the labels inside each heading, keeping icons and dividers still. */
+  .join-card :is(h2, h3) :is(.j-en, .j-cn > span) {
+    display: block;
+    transition: transform .28s var(--ease-out);
+  }
+  .join-card :is(.j-hero, .j-topic, .j-apply) p {
+    transition: color .24s ease, transform .3s var(--ease-out);
+  }
+  .join-card :is(.j-hero, .j-topic, .j-apply):hover :is(h2, h3) :is(.j-en, .j-cn > span) {
+    transform: translateY(-2px);
+  }
+  .join-card :is(.j-hero, .j-topic, .j-apply):hover p {
+    transform: translateY(-1px);
+    transition-delay: 0s, 40ms;
+  }
+  .join-card :is(.j-hero, .j-topic, .j-apply):hover p.j-cn { transition-delay: 0s, 80ms; }
+}
 @media (max-width: 980px) {
   .j-points { grid-template-columns: minmax(0,1fr); margin-block: 24px; row-gap: 20px; }
   .j-topic { display: grid; grid-template-columns: 180px 1fr; column-gap: 18px; }
@@ -1427,30 +1445,30 @@ html:has(.sp-view[open]) { overflow: hidden; scrollbar-gutter: stable; }
 <section class="join-section" aria-labelledby="joinTitle">
   <div class="join-card" data-v>
     <div class="j-hero">
-      <h2 class="join-card-title" id="joinTitle"><span class="live" aria-hidden="true"></span><span class="j-en">Join the Group</span><span class="j-cn" lang="zh-CN">招生信息</span></h2>
+      <h2 class="join-card-title" id="joinTitle"><span class="live" aria-hidden="true"></span><span class="j-en">Join the Group</span><span class="j-cn" lang="zh-CN"><span>招生信息</span></span></h2>
       <p class="j-intro j-en" lang="en">The group is recruiting <strong>postdoctoral researchers</strong> and <strong>research assistants</strong>. Prospective <strong>PhD and master’s students</strong> can apply for full-time research positions. <strong>Undergraduates</strong> can join us as research interns.</p>
       <p class="j-intro j-cn" lang="zh-CN">课题组招收博士后和科研助理，拟攻读硕士或博士学位的同学可申请全职科研岗位，本科生可申请科研实习。</p>
     </div>
     <button type="button" class="j-more" aria-controls="joinTopics" aria-expanded="false" hidden><span class="j-en">Research and training</span><span class="j-cn" lang="zh-CN">研究与招生详情</span><svg class="" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
     <div class="j-points" id="joinTopics">
       <div class="j-topic">
-        <h3><svg class="j-mark" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="12" rx="11.1" ry="4.5" transform="rotate(-42 12 12)"/><ellipse cx="12" cy="12" rx="11.1" ry="4.5" transform="rotate(42 12 12)" stroke-opacity=".85"/><circle cx="12" cy="12" r="1.5" stroke="none" fill="currentColor"/></svg><span class="j-en">Research Interests</span><span class="j-cn" lang="zh-CN">研究兴趣</span></h3>
+        <h3><svg class="j-mark" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="12" rx="11.1" ry="4.5" transform="rotate(-42 12 12)"/><ellipse cx="12" cy="12" rx="11.1" ry="4.5" transform="rotate(42 12 12)" stroke-opacity=".85"/><circle cx="12" cy="12" r="1.5" stroke="none" fill="currentColor"/></svg><span class="j-en">Research Interests</span><span class="j-cn" lang="zh-CN"><span>研究兴趣</span></span></h3>
         <p class="j-en" lang="en">Our group develops machine learning algorithms for computer vision and data mining. We use mathematical tools to study how models learn from limited, noisy, or ambiguous labels and adapt to new classes. We also explore curriculum learning, reinforcement learning, and the safety and robustness of large multimodal models.</p>
         <p class="j-cn" lang="zh-CN">主要研究如何使用数学工具设计先进机器学习算法，并广泛应用于计算机视觉、数据挖掘等领域。近期研究兴趣包括弱监督学习（如半监督学习、标签噪声鲁棒学习、偏标记学习、多标签学习等）、长尾数据计算、大模型安全可信等。</p>
       </div>
       <div class="j-topic">
-        <h3><svg class="j-mark" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9.4" cy="6.9" r="3.8" fill="currentColor" fill-opacity=".08"/><path d="M2.25 20.3c0-4.14 2.98-7.1 7.15-7.1 1.31 0 2.54.31 3.57.84"/><path d="m13.55 17.1 2.7 2.7 5.6-6.15" stroke-width="1.7"/></svg><span class="j-en">What We Look For</span><span class="j-cn" lang="zh-CN">招生期望</span></h3>
+        <h3><svg class="j-mark" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9.4" cy="6.9" r="3.8" fill="currentColor" fill-opacity=".08"/><path d="M2.25 20.3c0-4.14 2.98-7.1 7.15-7.1 1.31 0 2.54.31 3.57.84"/><path d="m13.55 17.1 2.7 2.7 5.6-6.15" stroke-width="1.7"/></svg><span class="j-en">What We Look For</span><span class="j-cn" lang="zh-CN"><span>招生期望</span></span></h3>
         <p class="j-en" lang="en">We welcome applicants with strong skills in mathematics and programming who can communicate clearly in English. Research projects, publications, competitions, and internships are a plus. We recommend <a href="http://speech.ee.ntu.edu.tw/~tlkagk/courses_ML20.html" target="_blank" rel="noopener"><span class="j-lecturer">Hung-yi Lee’s</span> Machine Learning course</a> or a similar course in machine learning, pattern recognition, or computer vision.</p>
         <p class="j-cn" lang="zh-CN">希望招收数学基础好、编程能力强、英语功底扎实、擅于沟通表达的理工科类学生。有前期科研经历者加分（学术竞赛、论文发表、课外学术活动、企业工作实习经历等）。</p>
       </div>
       <div class="j-topic">
-        <h3><svg class="j-mark" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.17 10.57a9 9 0 1 1-6.74-6.74M16.35 11.9a5 5 0 1 1-4.25-4.25M11.4 12.6l5.4-5.4"/><circle cx="11.4" cy="12.6" r="1.35" fill="currentColor" stroke="none"/><path d="m16.8 7.2.25-2.65 3.05-3.05.2 2.2 2.2.2-3.05 3.05Z" fill="currentColor" fill-opacity=".14"/></svg><span class="j-en">Training Goals</span><span class="j-cn" lang="zh-CN">培养目标</span></h3>
+        <h3><svg class="j-mark" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.17 10.57a9 9 0 1 1-6.74-6.74M16.35 11.9a5 5 0 1 1-4.25-4.25M11.4 12.6l5.4-5.4"/><circle cx="11.4" cy="12.6" r="1.35" fill="currentColor" stroke="none"/><path d="m16.8 7.2.25-2.65 3.05-3.05.2 2.2 2.2.2-3.05 3.05Z" fill="currentColor" fill-opacity=".14"/></svg><span class="j-en">Training Goals</span><span class="j-cn" lang="zh-CN"><span>培养目标</span></span></h3>
         <p class="j-en" lang="en">Students learn to identify open problems, design rigorous experiments, and interpret results critically. As they gain experience, they take the lead on research projects and aim to publish original work in leading journals and at major conferences. This training prepares them for independent academic research after graduation.</p>
         <p class="j-cn" lang="zh-CN">经过精心组织的科研训练，使学生具备扎实的专业知识、缜密的科研思维、较强的动手能力、广阔的学术视野，及独立发现问题、思考问题、解决问题的重要科学素养；在校期间在世界顶级期刊或会议上发表高水平、有影响力的论文，并有志于毕业后继续从事学术研究工作。</p>
       </div>
     </div>
     <div class="j-apply">
-      <h3><svg class="" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="M3 18.6 9.4 11.4m5.2 0L21 18.6" stroke-opacity=".55" stroke-width="1.25"/><path d="m2.6 6 7.52 5.95a3.04 3.04 0 0 0 3.76 0L21.4 6"/></svg><span class="j-en">How to Apply</span><span class="j-cn" lang="zh-CN">申请方式</span></h3>
+      <h3><svg class="" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="M3 18.6 9.4 11.4m5.2 0L21 18.6" stroke-opacity=".55" stroke-width="1.25"/><path d="m2.6 6 7.52 5.95a3.04 3.04 0 0 0 3.76 0L21.4 6"/></svg><span class="j-en">How to Apply</span><span class="j-cn" lang="zh-CN"><span>申请方式</span></span></h3>
       <div>
         <p lang="en">Please review the guidelines above, then <a class="js-email-link" href="#" data-user="tingjinluo" data-domain="hotmail.com">email Prof. Luo</a> your CV, transcript, certificates, and representative publications.</p>
         <p class="j-cn" lang="zh-CN">请先阅读以上说明，再将个人简历、成绩单、相关证书及代表性论文<a class="js-email-link" href="#" data-user="tingjinluo" data-domain="hotmail.com">发送至罗老师邮箱</a>。</p>
