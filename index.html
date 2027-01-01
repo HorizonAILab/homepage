@@ -496,15 +496,6 @@ html.news-folding { overflow-anchor: none; }
 ────────────────────────────────────────────────────── */
 .members-section .sec-head { align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 0; }
 .members-section .sec-title { font: 600 22px/1.4 var(--sans); letter-spacing: -.035em; }
-.member-disclosure {
-  display: flex; align-items: center; gap: 8px; min-height: 36px;
-  border: 0; background: none; font: inherit; letter-spacing: inherit; color: inherit;
-}
-.member-disclosure:enabled { cursor: pointer; }
-.member-disclosure svg { width: 17px; height: 17px; color: #74869a; }
-.member-disclosure:disabled svg { display: none; }
-.member-disclosure:is(:hover,:focus-visible) svg { color: var(--blue2); }
-.member-disclosure[aria-expanded="false"] svg { transform: rotate(-90deg); }
 .member-switch:not([hidden]) {
   position: relative; display: inline-grid; grid-template-columns: repeat(2, 1fr);
   gap: 2px; padding: 3px; border-radius: 10px;
@@ -534,15 +525,17 @@ html.news-folding { overflow-anchor: none; }
 @media (prefers-reduced-motion: no-preference) {
   .member-switch::before { transition: transform .3s cubic-bezier(.22,.78,.24,1); }
   .member-switch button, .member-switch button span { transition: color .2s; }
-  .member-disclosure svg { transition: transform .26s var(--ease), color .16s; }
   .member-body.is-switching .member-panel { transition: opacity .21s ease-out .045s; }
   .member-body.is-switching .member-panel[aria-hidden="true"] {
     transition: opacity .15s ease-in, visibility 0s .15s;
   }
-  .member-body.is-folding .member-panel { transition: opacity .24s ease-out; }
-  .member-body.is-folding .member-panel[aria-hidden="true"] {
-    transition: opacity .26s ease-in .05s, visibility 0s .31s;
+  .member-body.is-folding .member-panel[aria-hidden="false"].is-expanded .member-extra {
+    animation: fadeUp .2s var(--ease) var(--delay) both;
   }
+  .member-panel.is-closing .member-extra { animation: fadeUp .24s ease-in reverse both; }
+}
+@media screen {
+  .member-panel:not(.is-expanded):not(.is-closing) .member-extra { display: none; }
 }
 @media (forced-colors: active) {
   .member-switch button[aria-pressed="true"] { outline: 1px solid Highlight; }
@@ -599,7 +592,7 @@ html.news-folding { overflow-anchor: none; }
   .member-switch { width: 100%; }
 }
 @media print {
-  .member-switch:not([hidden]), .member-disclosure svg { display: none; }
+  .member-switch:not([hidden]), #memberToggle { display: none; }
   .member-body { overflow: visible; height: auto !important; }
   .member-panel[aria-hidden="true"] { position: static; visibility: visible; opacity: 1; }
   .members-section .member-panel > h3 { display: block !important; }
@@ -1588,12 +1581,7 @@ html:has(.sp-view[open]) { overflow: hidden; scrollbar-gutter: stable; }
 <a id="students" class="anchor"></a>
 <section class="sec members-section" aria-labelledby="membersTitle">
   <div class="sec-head">
-    <h2 class="sec-title" id="membersTitle">
-      <button class="member-disclosure" type="button" aria-expanded="true" aria-controls="memberLists" disabled>
-        Group Members
-        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 7.5 5 5 5-5"/></svg>
-      </button>
-    </h2>
+    <h2 class="sec-title" id="membersTitle">Group Members</h2>
     <div class="member-switch" role="group" aria-label="Group members" hidden>
       <button type="button" title="在读成员" aria-controls="members-current">Current <span></span></button>
       <button type="button" title="已毕业" aria-controls="members-alumni">Alumni <span></span></button>
@@ -1766,6 +1754,10 @@ html:has(.sp-view[open]) { overflow: hidden; scrollbar-gutter: stable; }
       </ul>
     </div>
   </div>
+  <button type="button" class="news-toggle" id="memberToggle" aria-expanded="false" aria-controls="members-current" hidden>
+    <span>Show more</span>
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+  </button>
 </section>
 
 <!-- TEACHING -->
@@ -2002,55 +1994,97 @@ if (olderNews.length) {
 // Keep both rosters available when scripting is disabled.
 const roster = document.querySelector('.members-section');
 if (roster) {
-  const toggle = roster.querySelector('.member-disclosure');
+  const limit = 5;
+  const toggle = roster.querySelector('#memberToggle');
   const body = roster.querySelector('.member-body');
   const switcher = roster.querySelector('.member-switch');
   const buttons = Array.from(switcher.querySelectorAll('button'));
   const panels = buttons.map(button => document.getElementById(button.getAttribute('aria-controls')));
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const expanded = panels.map(() => false);
+  const extras = panels.map((panel, i) => {
+    const rows = Array.from(panel.querySelector('.members').children);
+    buttons[i].querySelector('span').textContent = rows.length;
+    const rest = rows.slice(limit);
+    rest.forEach((row, j) => {
+      row.classList.add('member-extra');
+      row.style.setProperty('--delay', Math.min(j, 6) * 28 + 'ms');
+    });
+    return rest;
+  });
   let selected = 0;
-  let expanded = true;
   let resizing;
 
   function render() {
-    toggle.setAttribute('aria-expanded', String(expanded));
-    toggle.title = expanded ? '收起成员名单' : '展开成员名单';
+    toggle.hidden = extras[selected].length === 0;
+    toggle.setAttribute('aria-controls', panels[selected].id);
+    toggle.setAttribute('aria-expanded', String(expanded[selected]));
+    toggle.querySelector('span').textContent = expanded[selected] ? 'Show less' : 'Show more';
     switcher.classList.toggle('is-alumni', selected === 1);
-    buttons.forEach((button, i) => {
-      button.setAttribute('aria-pressed', String(i === selected));
-      const hidden = !expanded || i !== selected;
-      panels[i].setAttribute('aria-hidden', String(hidden));
-      panels[i].inert = hidden;
+    panels.forEach((panel, i) => {
+      buttons[i].setAttribute('aria-pressed', String(i === selected));
+      panel.setAttribute('aria-hidden', String(i !== selected));
+      panel.inert = i !== selected;
+      panel.classList.remove('is-closing');
+      panel.classList.toggle('is-expanded', expanded[i]);
+      extras[i].forEach(row => { row.inert = !expanded[i]; });
     });
   }
 
-  function change(index, open) {
-    if (index === selected && open === expanded) return;
-    const folding = open !== expanded;
-    // Start at the on-screen height, even when reversing an unfinished transition.
-    const from = body.getBoundingClientRect().height;
-    if (resizing) resizing.cancel();
+  function change(index, folding) {
+    if (!folding && index === selected) return;
+    const box = body.getBoundingClientRect();
+    const startY = window.scrollY;
+    if (resizing) {
+      resizing.onfinish = null;
+      resizing.cancel();
+      resizing = null;
+    }
     selected = index;
-    expanded = open;
+    if (folding) expanded[index] = !expanded[index];
     body.classList.toggle('is-folding', folding);
     body.classList.toggle('is-switching', !folding);
     render();
-    if (reduced.matches || !body.animate) return;
-    const to = body.getBoundingClientRect().height;
-    if (from !== to) {
-      resizing = body.animate({height: [from + 'px', to + 'px']}, {
-        duration: folding ? 350 : 300, easing: 'cubic-bezier(.35,0,.18,1)'
-      });
+    const target = body.getBoundingClientRect().height;
+    const closing = folding && !expanded[index];
+    // Keep the control within reach if the user is reading the bottom of a long list.
+    let shift = 0;
+    if (closing && box.top < nav.getBoundingClientRect().bottom) {
+      shift = target - box.height;
+    } else if (folding && expanded[index]) {
+      shift = Math.max(0, extras[index][0].getBoundingClientRect().bottom + 12 - innerHeight);
     }
+    if (reduced.matches || !body.animate || box.height === target) {
+      if (shift) window.scrollTo({top: startY + shift, behavior: 'instant'});
+      return;
+    }
+
+    // Keep the outgoing rows under the moving clip until the last frame.
+    if (closing) panels[index].classList.add('is-closing');
+    const motion = body.animate({height: [box.height + 'px', target + 'px']}, {
+      duration: folding ? 350 : 300, easing: 'cubic-bezier(.35,0,.18,1)', fill: 'both'
+    });
+    resizing = motion;
+    let lastY = startY;
+    function follow() {
+      if (resizing !== motion || Math.abs(window.scrollY - lastY) > 1) return;
+      const progress = motion.effect.getComputedTiming().progress;
+      window.scrollTo({top: startY + shift * progress, behavior: 'instant'});
+      lastY = window.scrollY;
+      if (progress < 1) requestAnimationFrame(follow);
+    }
+    if (shift) requestAnimationFrame(follow);
+    motion.onfinish = () => {
+      if (shift) follow();
+      panels[index].classList.remove('is-closing');
+      motion.cancel();
+      resizing = null;
+    };
   }
 
-  buttons.forEach((button, i) => {
-    button.querySelector('span').textContent = panels[i].querySelectorAll('.member').length;
-    button.addEventListener('click', () => change(i, true));
-  });
-  toggle.addEventListener('click', () => change(selected, !expanded));
+  buttons.forEach((button, i) => button.addEventListener('click', () => change(i, false)));
+  toggle.addEventListener('click', () => change(selected, true));
   render();
-  toggle.disabled = false;
   switcher.hidden = false;
 }
 })();
